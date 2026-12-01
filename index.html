@@ -676,7 +676,16 @@
       ]
     }
     </script>
-      <!-- Footer links: bigger touch area on touch screens, same layout (padding cancelled by margin) -->
+      <!-- Size-matched fallbacks for Nunito (Arial on desktop, Roboto on Android): without a fallback the
+         browser shows its default font until Nunito arrives, and the hero reflows when it swaps in. -->
+    <style>
+      @font-face{font-family:"Nunito Fallback";src:local("Arial"),local("ArialMT");font-weight:100 649;size-adjust:100.4%;ascent-override:100.7%;descent-override:35.2%;line-gap-override:0%}
+      @font-face{font-family:"Nunito Fallback";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:650 1000;size-adjust:101.5%;ascent-override:99.6%;descent-override:34.8%;line-gap-override:0%}
+      @font-face{font-family:"Nunito Fallback R";src:local("Roboto"),local("Roboto-Regular");font-weight:100 649;size-adjust:101.4%;ascent-override:99.7%;descent-override:34.8%;line-gap-override:0%}
+      @font-face{font-family:"Nunito Fallback R";src:local("Roboto Bold"),local("Roboto-Bold");font-weight:650 1000;size-adjust:107.5%;ascent-override:94%;descent-override:32.8%;line-gap-override:0%}
+      .font-\[\'Nunito\'\],.font-body-md,.font-display-lg,.font-headline-md,.font-headline-sm,.font-label-caps{font-family:Nunito,"Nunito Fallback","Nunito Fallback R",ui-sans-serif,system-ui,sans-serif}
+    </style>
+    <!-- Footer links: bigger touch area on touch screens, same layout (padding cancelled by margin) -->
     <style>@media (pointer:coarse){footer a:not([class*="flex"]){display:inline-block;padding-block:5px;margin-block:-5px}}</style>
 </head>
 
@@ -774,13 +783,13 @@
     </div>
 
     <!-- Hero Section -->
-    <section class="px-margin-mobile md:px-margin-desktop py-stack-lg md:py-24 max-w-[1440px] mx-auto overflow-hidden hero-motion" data-hero>
+    <section class="px-margin-mobile md:px-margin-desktop py-stack-lg md:py-24 max-w-[1440px] mx-auto overflow-hidden hero-motion" data-hero data-net-color="#0052ff" data-net-opacity="0.6" data-net-mask="left">
       <span class="hero-blob hero-blob--a" aria-hidden="true"></span>
       <span class="hero-blob hero-blob--b" aria-hidden="true"></span>
       <div class="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-12 items-center gap-16-mobile">
         <div class="space-y-stack-md" data-hero-copy>
           <h1 data-split class="text-4xl md:text-[3.4rem] leading-none font-extrabold font-display-lg max-w-none">
-            Website, aplikasi, dan brand yang bikin bisnis kamu <span class="text-primary-container">makin dilirik.</span>
+            Website, aplikasi, dan brand yang bikin bisnis kamu <span class="text-primary-container" data-annotate="underline" data-annotate-color="#0052ff">makin dilirik.</span>
           </h1>
           <p class="text-body-lg text-on-surface-variant max-w-md" data-reveal="up">
             Dari logo sampai aplikasi, kami bantu bisnis kamu tampil rapi, gampang ditemukan, dan dipercaya pelanggan.
@@ -821,7 +830,7 @@
       <div class="mx-auto max-w-6xl px-6">
         <div class="mx-auto mb-10 max-w-2xl text-center md:mb-12" data-reveal="blur">
           <span class="mb-2 block text-sm font-bold uppercase tracking-wider text-blue-600" data-scramble>Produk Overkreatif</span>
-          <h2 class="text-3xl font-extrabold leading-tight text-gray-900 md:text-4xl">Aplikasi siap pakai buat <span class="text-blue-600">urusan operasional</span>.</h2>
+          <h2 class="text-3xl font-extrabold leading-tight text-gray-900 md:text-4xl">Aplikasi siap pakai buat <span class="text-blue-600" data-annotate="highlight" data-annotate-color="rgba(37,99,235,.16)">urusan operasional</span>.</h2>
           <p class="mx-auto mt-4 max-w-xl leading-relaxed text-gray-600">Buat kamu yang mengurus stok barang, tagihan, atau usaha penyewaan.</p>
         </div>
 
@@ -882,7 +891,7 @@
         <div class="max-w-2xl mb-12" data-reveal="blur">
           <span class="text-blue-600 font-bold tracking-wider text-sm uppercase mb-2 block" data-scramble>Tentang Overkreatif</span>
           <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 leading-tight transition-all duration-700 opacity-100 translate-y-0">
-            Tim digital yang ngerti bisnis, <span class="text-blue-600">bukan cuma desain.</span>
+            Tim digital yang ngerti bisnis, <span class="text-blue-600" data-annotate="underline" data-annotate-color="#2563eb">bukan cuma desain.</span>
           </h2>
         </div>
 
@@ -951,7 +960,7 @@
       <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
         <div data-reveal="blur">
           <p class="text-label-caps font-label-caps text-primary-container mb-2" data-scramble>KARYA PILIHAN</p>
-          <h2 class="text-headline-md md:text-5xl font-black">Beberapa proyek yang <span class="text-primary-container">pernah kami kerjakan.</span></h2>
+          <h2 class="text-headline-md md:text-5xl font-black">Beberapa proyek yang <span class="text-primary-container" data-annotate="highlight" data-annotate-color="rgba(37,99,235,.16)">pernah kami kerjakan.</span></h2>
         </div>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md" data-reveal-group="0.14">
@@ -1058,7 +1067,7 @@
       <div class="grid grid-cols-1 xl:grid-cols-3 gap-12 xl:gap-16">
         <div class="services-intro" data-reveal="left">
           <p class="text-label-caps font-label-caps text-primary-container mb-2" data-scramble>LAYANAN KAMI</p>
-          <h2 class="text-headline-md font-extrabold mb-6">Apa saja yang bisa <span class="text-primary-container">kami bantu.</span></h2>
+          <h2 class="text-headline-md font-extrabold mb-6">Apa saja yang bisa <span class="text-primary-container" data-annotate="circle" data-annotate-color="#0052ff">kami bantu.</span></h2>
           <p class="text-on-surface-variant">Mulai dari logo, website, sampai sistem yang jalan di belakang layar. Pilih yang kamu butuhkan, atau kami bantu tentukan.</p>
         </div>
         <div class="xl:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6" data-reveal-group="0.08" data-reveal-ripple>
@@ -1121,7 +1130,7 @@
       <div class="mb-20">
         <div data-reveal="blur">
           <p class="text-label-caps font-label-caps text-primary-container mb-2" data-scramble>CARA KAMI BERPIKIR</p>
-          <h2 class="text-headline-md md:text-5xl font-black max-w-none">Desain bagus bukan cuma enak dilihat. <br />Tapi juga <span class="text-primary-container">gampang dipakai.</span></h2>
+          <h2 class="text-headline-md md:text-5xl font-black max-w-none">Desain bagus bukan cuma enak dilihat. <br />Tapi juga <span class="text-primary-container" data-annotate="highlight" data-annotate-color="rgba(37,99,235,.16)">gampang dipakai.</span></h2>
         </div>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-12" data-reveal-group="0.14">
@@ -1161,7 +1170,7 @@
       <div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
         <div class="mb-24 m-24-mobile text-center" data-reveal="blur">
           <p class="text-label-caps font-label-caps text-primary-fixed mb-4" data-scramble>PROSES KAMI</p>
-          <h2 class="text-headline-md md:text-5xl font-extrabold mb-6">Kerja kami jelas <br class="hide-mobile" />tahapannya.</h2>
+          <h2 class="text-headline-md md:text-5xl font-extrabold mb-6">Kerja kami jelas <br class="hide-mobile" /><span data-annotate="underline" data-annotate-color="#7ea2ff">tahapannya.</span></h2>
           <p class="text-on-tertiary-container text-body-lg max-w-3xl mx-auto mb-8 mb-8-mobile">
             Tanpa tebak-tebakan. Kamu selalu tahu proyeknya lagi di tahap mana dan apa yang dikerjakan selanjutnya.
           </p>

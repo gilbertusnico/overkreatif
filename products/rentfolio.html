@@ -241,6 +241,13 @@
       })();
     </script>
     <link rel="modulepreload" href="../js/products-motion.min.js" />
+    <!-- Lottie feature illustration (data-lottie, played by extras.js) -->
+    <style>
+      .fx-lottie{display:block;aspect-ratio:4/3;opacity:0;transition:opacity .6s ease;pointer-events:none}
+      .fx-lottie.is-ready{opacity:1}
+      .fx-lottie svg{display:block}
+      .fx-lottie--head{width:200px;margin:0 auto .5rem}
+    </style>
     <!-- Footer links: bigger touch area on touch screens, same layout (padding cancelled by margin) -->
     <style>@media (pointer:coarse){footer a:not([class*="flex"]){display:inline-block;padding-block:5px;margin-block:-5px}}</style>
 </head>
@@ -291,7 +298,7 @@
 
     <main id="top">
         <!-- HERO SECTION -->
-        <section class="relative pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-line overflow-hidden" data-pm-hero>
+        <section class="relative pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-line overflow-hidden" data-pm-hero data-net-color="#ac854f" data-net-opacity="0.8" data-net-mask="center" data-net-isolate>
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center relative z-10">
                 
                 <!-- Eyebrow Badge -->
@@ -303,7 +310,7 @@
                 <!-- Main Headline -->
                 <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-[#1A1A1A] tracking-tight max-w-4xl mx-auto leading-[1.15]">
                     Sewa Busana Lebih Mudah, <br>
-                    <span class="text-[#AC854F] italic">Jadwal Pemesanan Lebih Tertata.</span>
+                    <span class="text-[#AC854F] italic" data-annotate="underline" data-annotate-color="#c5a880">Jadwal Pemesanan Lebih Tertata.</span>
                 </h1>
 
                 <!-- Sub-headline -->
@@ -438,11 +445,12 @@
         <section id="features" class="py-16 sm:py-24 border-b border-line bg-white">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-14">
+                    <div class="fx-lottie fx-lottie--head" data-lottie="assets/lottie/rentfolio-calendar.json" data-lottie-still="140" aria-hidden="true"></div>
                     <div class="inline-flex items-center gap-2 text-[12px] font-black tracking-[0.14em] text-[#89693E]">
                         <span class="inline-block h-2 w-2 rounded-full bg-[#C5A880]"></span>
                         <span>03 / FITUR</span>
                     </div>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#1A1A1A] mt-3">Dirancang khusus untuk butik &amp; penyewaan busana pengantin.</h2>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#1A1A1A] mt-3">Dirancang khusus untuk butik &amp; penyewaan <span data-annotate="highlight" data-annotate-color="rgba(197,168,128,.32)">busana pengantin.</span></h2>
                     <p class="text-gray-600 mt-3 text-base">Semua yang kamu butuhkan untuk memajang koleksi dan mengatur jadwal sewa, tanpa perlu checkout online.</p>
                 </div>
 
@@ -561,7 +569,7 @@
                     <span class="inline-block h-2 w-2 rounded-full bg-[#C5A880]"></span>
                     <span>05 / CARA KERJA</span>
                 </div>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#1A1A1A]">Rapikan bisnis sewa kamu dalam 3 langkah.</h2>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#1A1A1A]">Rapikan bisnis sewa kamu dalam <span data-annotate="circle" data-annotate-color="#ac854f">3 langkah.</span></h2>
 
                 <div class="mt-12 border-l-2 border-line pl-6 sm:pl-10 space-y-12">
                     <!-- Step 1 -->
