@@ -357,6 +357,17 @@
       :root{--font-sans:Nunito,"Nunito Fallback","Nunito Fallback R",ui-sans-serif,system-ui,sans-serif}
       h1.display-xl{max-width:11.375em}
     </style>
+    <!-- Lottie feature illustration (data-lottie, played by extras.js) -->
+    <style>
+      .fx-lottie{display:block;aspect-ratio:4/3;opacity:0;transition:opacity .6s ease;pointer-events:none}
+      .fx-lottie.is-ready{opacity:1}
+      .fx-lottie svg{display:block}
+      .sf-card-lottie{width:200px;margin-top:1rem}
+      @media (min-width:1024px){
+        #fitur .grid > :first-child{position:relative}
+        .sf-card-lottie{position:absolute;right:104px;top:50%;width:210px;margin:0;translate:0 -46%}
+      }
+    </style>
     <!-- Footer links: bigger touch area on touch screens, same layout (padding cancelled by margin) -->
     <style>@media (pointer:coarse){footer a:not([class*="flex"]){display:inline-block;padding-block:5px;margin-block:-5px}}</style>
 </head>
@@ -371,10 +382,10 @@
         </div>
       </header>
       <main id="top">
-        <section class="border-b border-border pt-12 pb-0 sm:pt-24" data-pm-hero>
+        <section class="border-b border-border pt-12 pb-0 sm:pt-24" data-pm-hero data-net-color="#2449f5" data-net-opacity="0.75" data-net-mask="center" data-net-isolate>
           <div class="mx-auto w-[min(1240px,100%-2rem)] text-center">
             <div class="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-[11px] font-black tracking-[0.14em] text-brand sm:px-4 sm:text-[12px]">OVERKREATIF · PRODUK DIGITAL</div>
-            <h1 class="display-xl mx-auto mt-6 max-w-[16ch] sm:mt-8">Inventaris lebih <span class="text-brand">tertata</span>, <br>bisnis lebih terkendali.</h1>
+            <h1 class="display-xl mx-auto mt-6 max-w-[16ch] sm:mt-8">Inventaris lebih <span class="text-brand" data-annotate="circle" data-annotate-color="#2449f5">tertata</span>, <br>bisnis lebih terkendali.</h1>
             <p class="mx-auto mt-6 max-w-[62ch] text-base leading-relaxed text-muted-foreground sm:mt-7 sm:text-xl">Kelola produk, stok, gudang, keluar-masuk barang, stok opname, sampai laporan, semuanya dari satu tempat.</p>
             <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center"><a href="#produk" class="rounded-lg bg-brand px-6 py-3.5 text-[15px] font-black text-primary-foreground transition-transform hover:-translate-y-0.5">Lihat Produk</a><a href="#fitur" class="rounded-lg border border-ink px-6 py-3.5 text-[15px] font-black transition-colors hover:bg-ink hover:text-ink-surface-foreground">Jelajahi Fitur</a></div>
             <p class="mt-6 text-[13px] font-semibold text-muted-foreground">Gampang dipakai · Datanya jelas · Hemat waktu</p>
@@ -428,7 +439,7 @@
                 <div class="inline-flex items-center gap-2 text-[13px] font-black tracking-[0.14em] text-brand"><span class="inline-block h-1.5 w-1.5 rounded-full bg-brand"></span>02
                   <!-- --> /
                   <!-- -->SOLUSI</div>
-                <h2 class="display-lg mt-6 max-w-[14ch]">Seluruh inventaris. Satu sistem.</h2>
+                <h2 class="display-lg mt-6 max-w-[14ch]">Seluruh inventaris. <span data-annotate="underline" data-annotate-color="#4d74ff">Satu sistem.</span></h2>
               </div>
               <p class="max-w-[44ch] leading-relaxed text-white/60">StockFolio menggabungkan semua urusan stok dalam satu alur kerja yang sederhana dan gampang dipahami.</p>
             </div>
@@ -438,6 +449,7 @@
                   <h3 class="text-2xl">Data Utama</h3><span class="text-3xl font-black tracking-tighter text-brand">01</span>
                 </div>
                 <p class="mt-3 max-w-[44ch] leading-relaxed text-white/55">Simpan data produk, kategori, pemasok, dan gudang di satu tempat yang rapi.</p>
+                <div class="fx-lottie sf-card-lottie" data-lottie="assets/lottie/stockfolio-boxes.json" data-lottie-still="150" aria-hidden="true"></div>
               </div>
               <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-8 transition-colors hover:border-brand hover:bg-white/[0.06] ">
                 <div class="flex items-baseline justify-between gap-4">
@@ -525,7 +537,7 @@
             <div class="inline-flex items-center gap-2 text-[13px] font-black tracking-[0.14em] text-brand"><span class="inline-block h-1.5 w-1.5 rounded-full bg-brand"></span>04
               <!-- --> /
               <!-- -->CARA KERJA</div>
-            <h2 class="display-lg mt-6 max-w-[18ch]">Mulai pakai dalam tiga langkah.</h2>
+            <h2 class="display-lg mt-6 max-w-[18ch]">Mulai pakai dalam <span data-annotate="underline" data-annotate-color="#2449f5">tiga langkah.</span></h2>
             <div class="mt-14 border-l-2 border-border pl-6 sm:pl-10">
               <div class="relative pb-12 last:pb-0"><span class="absolute -left-[calc(1.5rem+7px)] top-2 h-3 w-3 rounded-full bg-brand ring-4 ring-paper sm:-left-[calc(2.5rem+7px)]"></span>
                 <div class="text-[13px] font-black tracking-[0.14em] text-brand">01
@@ -596,7 +608,7 @@
             <div class="inline-flex items-center gap-2 text-[13px] font-black tracking-[0.14em] text-brand"><span class="inline-block h-1.5 w-1.5 rounded-full bg-brand"></span>06
               <!-- --> /
               <!-- -->SEBELUM / SESUDAH</div>
-            <h2 class="display-lg mt-6">Dari berantakan jadi rapi.</h2>
+            <h2 class="display-lg mt-6">Dari berantakan jadi <span data-annotate="highlight" data-annotate-color="rgba(36,73,245,.18)">rapi.</span></h2>
             <div class="mt-12 overflow-hidden border border-border md:grid md:grid-cols-2">
               <div class="bg-secondary p-8 sm:p-12">
                 <div class="text-[13px] font-black tracking-[0.14em] text-muted-foreground">SEBELUM</div>

@@ -15,6 +15,7 @@
  */
 import { animate as motionAnimate, scroll, inView, hover } from "motion";
 import { drawInView, rippleFactors, scramble } from "./fx.js";
+import { heroNet, initNotes, initLotties } from "./extras.js";
 import { initLightbox } from "./lightbox.js";
 
 /* Motion commits an animation's final values as inline styles one frame after its
@@ -439,3 +440,22 @@ function splitWords(node) {
   });
   return out;
 }
+
+// Decorative extras (Vanta NET hero, Rough Notation marks, Lottie illustrations): independent of
+// the motion layer above, each one respects reduced motion on its own.
+const netMasks = {
+  // keep the centred headline/text area calm, let the net show around it
+  center: "radial-gradient(ellipse 58% 42% at 50% 32%, rgba(0,0,0,.12) 0%, rgba(0,0,0,.45) 55%, #000 100%)",
+  left: "linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%)",
+};
+document.querySelectorAll("[data-net-color]").forEach((hero) =>
+  heroNet(hero, {
+    color: parseInt(hero.dataset.netColor.replace("#", ""), 16),
+    opacity: parseFloat(hero.dataset.netOpacity || "1"),
+    mask: netMasks[hero.dataset.netMask] || "",
+    maxHeight: hero.dataset.netHeight || "",
+    isolate: hero.hasAttribute("data-net-isolate"),
+  })
+);
+initNotes();
+initLotties();

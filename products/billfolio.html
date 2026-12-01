@@ -584,6 +584,13 @@
       })();
     </script>
     <link rel="modulepreload" href="../js/products-motion.min.js" />
+    <!-- Lottie feature illustration (data-lottie, played by extras.js) -->
+    <style>
+      .fx-lottie{display:block;aspect-ratio:4/3;opacity:0;transition:opacity .6s ease;pointer-events:none}
+      .fx-lottie.is-ready{opacity:1}
+      .fx-lottie svg{display:block}
+      .fx-lottie--head{width:200px;margin:0 auto .75rem}
+    </style>
     <!-- Footer links: bigger touch area on touch screens, same layout (padding cancelled by margin) -->
     <style>@media (pointer:coarse){footer a:not([class*="flex"]){display:inline-block;padding-block:5px;margin-block:-5px}}</style>
 </head>
@@ -624,7 +631,7 @@
     </nav>
 
     <!-- HERO SECTION -->
-    <section class="relative pt-16 pb-20 lg:pt-24 lg:pb-28 overflow-hidden" data-pm-hero>
+    <section class="relative pt-16 pb-20 lg:pt-24 lg:pb-28 overflow-hidden" data-pm-hero data-net-color="#1e49f4" data-net-opacity="0.75" data-net-mask="center" data-net-isolate>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
             <!-- Badge -->
             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-semibold mb-6">
@@ -635,7 +642,7 @@
             <!-- Main Headline -->
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight max-w-3xl mx-auto leading-tight">
                 Buat Invoice dalam Hitungan Detik, <br>
-                <span class="gradient-text">Pembayaran Tanpa Repot.</span>
+                <span class="gradient-text" data-annotate="underline" data-annotate-color="#1e49f4">Pembayaran Tanpa Repot.</span>
             </h1>
 
             <!-- Sub-headline -->
@@ -777,7 +784,8 @@
     <section id="fitur" class="py-20 bg-slate-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl font-bold text-slate-900">Fitur yang bikin urusan tagihan lebih gampang</h2>
+                <div class="fx-lottie fx-lottie--head" data-lottie="assets/lottie/billfolio-invoice.json" data-lottie-still="140" aria-hidden="true"></div>
+                <h2 class="text-3xl font-bold text-slate-900">Fitur yang bikin urusan tagihan <span data-annotate="highlight" data-annotate-color="rgba(30,73,244,.15)">lebih gampang</span></h2>
                 <p class="text-slate-600 mt-4 text-lg">Cocok untuk freelancer, agensi, dan bisnis yang lagi berkembang.</p>
             </div>
 
@@ -822,7 +830,7 @@
     <section id="cara-kerja" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl font-bold text-slate-900">Buat, Kirim, dan Pantau Invoice dalam 3 Langkah</h2>
+                <h2 class="text-3xl font-bold text-slate-900">Buat, Kirim, dan Pantau Invoice dalam <span data-annotate="circle" data-annotate-color="#1e49f4">3 Langkah</span></h2>
                 <p class="text-slate-600 mt-4 text-lg">Dari draf sampai uang masuk, semuanya tercatat.</p>
             </div>
 
