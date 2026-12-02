@@ -72,14 +72,20 @@ function init() {
     const track = document.createElement("div");
     track.className = "logo-marquee__track";
     items.forEach((el) => track.appendChild(el));
-    items.forEach((el) => {
-      const copy = el.cloneNode(true);
-      copy.setAttribute("aria-hidden", "true");
-      track.appendChild(copy);
-    });
     row.appendChild(track);
     row.classList.add("logo-marquee");
-    const loop = animate(track, { transform: ["translateX(0%)", "translateX(-50%)"] }, { duration: 45, repeat: Infinity, ease: "linear" });
+    const copyOf = (el) => {
+      const copy = el.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      return copy;
+    };
+    // Each half of the track must be at least as wide as the screen, or a wide screen sees an
+    // empty gap before the loop restarts: repeat the set as often as needed, then double it.
+    const setWidth = track.scrollWidth || 1;
+    const reps = Math.max(1, Math.ceil((window.screen.width || window.innerWidth) / setWidth));
+    for (let r = 1; r < reps; r++) items.forEach((el) => track.appendChild(copyOf(el)));
+    Array.from(track.children).forEach((el) => track.appendChild(copyOf(el)));
+    const loop = animate(track, { transform: ["translateX(0%)", "translateX(-50%)"] }, { duration: 45 * reps, repeat: Infinity, ease: "linear" });
     if (canHover) {
       row.addEventListener("pointerenter", () => (loop.speed = 0.25));
       row.addEventListener("pointerleave", () => (loop.speed = 1));
@@ -446,7 +452,8 @@ function splitWords(node) {
 const netMasks = {
   // keep the centred headline/text area calm, let the net show around it
   center: "radial-gradient(ellipse 58% 42% at 50% 32%, rgba(0,0,0,.12) 0%, rgba(0,0,0,.45) 55%, #000 100%)",
-  left: "linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%)",
+  // homepage: calm behind the headline/paragraph on the left, fade out towards the client strip
+  left: "radial-gradient(ellipse 30% 46% at 30% 52%, rgba(0,0,0,.22) 0%, rgba(0,0,0,.5) 55%, #000 100%), linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%)",
   // phones: the text runs edge to edge, so keep the net faint behind it and fuller at the edges
   small: "linear-gradient(to bottom, #000 0%, rgba(0,0,0,.35) 12%, rgba(0,0,0,.18) 40%, rgba(0,0,0,.3) 75%, #000 100%)",
 };

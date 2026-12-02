@@ -126,10 +126,6 @@
       width: 100px
     }
 
-    .imggray img {
-      width: 150px !important
-    }
-
     @media screen and (max-width: 1024px) {
 
       /* Sembunyiin desktop, tampilin mobile */
@@ -260,10 +256,6 @@
         border-radius: 0 !important;
         text-align: center;
         padding: 3rem 30px !important;
-      }
-
-      .imggray img {
-        width: 150px !important
       }
 
     }
@@ -403,6 +395,33 @@
               mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
     .logo-marquee__track{ display:flex; align-items:center; width:max-content; will-change:transform; }
     .logo-marquee__track > *{ flex:none; margin-right:2.5rem; }
+
+    /* Client logos: each file is trimmed and sized to a similar visual weight (img/clients/*.webp) */
+    .client-logos img{ display:block; opacity:.6; filter:grayscale(1); transition:opacity .3s ease; }
+    .client-logos.logo-marquee .logo-marquee__track > *{ margin-right:3.5rem; }
+    @media (hover:hover){ .client-logos img:hover{ opacity:1; } }
+    @media (max-width:767px){ .client-logos img{ zoom:.8; } .client-logos.logo-marquee .logo-marquee__track > *{ margin-right:2.5rem; } }
+    @media (min-width:1024px){ .client-logos.logo-marquee .logo-marquee__track > *{ margin-right:4.5rem; } }
+
+    /* Hero: the section (background, net, blobs) spans the screen; the content box stays 1440px. */
+    .hero-inner{ position:relative; }
+    /* Big screens (e.g. MacBook Pro 16"): hero + client strip fill the first screen, content centred. */
+    @media (min-width:1280px) and (min-height:820px){
+      .hero-inner{ min-height:calc(100svh - 80px - 250px); display:flex; align-items:center; }
+      .hero-inner > .grid{ width:100%; }
+    }
+    @media (min-width:1536px){
+      [data-hero] h1{ font-size:3.85rem; } /* largest size that keeps the 3-line headline */
+      [data-hero] [data-hero-copy] > p{ font-size:1.25rem; line-height:1.7; max-width:34rem; }
+      [data-hero] .hero-blob--a{ width:560px; height:560px; }
+    }
+    /* Very wide screens (27" 2560px and up): widen every 1440px content box together (header included,
+       so edges stay aligned) and let the headline grow with it. */
+    @media (min-width:2200px){
+      .max-w-\[1440px\]{ max-width:1640px; }
+      [data-hero] h1{ font-size:4.3rem; }
+      [data-hero] [data-hero-copy] > p{ font-size:1.35rem; max-width:38rem; }
+    }
 
     /* "Proses Kami" pinned while the steps light up one by one (desktop, motion allowed).
        overflow:clip instead of hidden: hidden would make the section a scroll container and break sticky. */
@@ -793,7 +812,8 @@
     </div>
 
     <!-- Hero Section -->
-    <section class="px-margin-mobile md:px-margin-desktop py-stack-lg md:py-24 max-w-[1440px] mx-auto overflow-hidden hero-motion" data-hero data-net-color="#0052ff" data-net-opacity="0.6" data-net-mask="left">
+    <section class="overflow-hidden hero-motion" data-hero data-net-color="#0052ff" data-net-opacity="0.6" data-net-mask="left">
+      <div class="hero-inner px-margin-mobile md:px-margin-desktop py-stack-lg md:py-24 max-w-[1440px] mx-auto">
       <span class="hero-blob hero-blob--a" aria-hidden="true"></span>
       <span class="hero-blob hero-blob--b" aria-hidden="true"></span>
       <div class="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-12 items-center gap-16-mobile">
@@ -817,21 +837,23 @@
           <img class="lazy-img is-loading" fetchpriority="high" decoding="async" src="img/portofolio-all.webp" srcset="img/portofolio-all-560.webp 560w, img/portofolio-all.webp 840w, img/portofolio-all-full.webp 1402w" sizes="(min-width: 1024px) 42vw, 100vw" width="1402" height="1122" alt="Pilihan proyek identitas merek, website, dan aplikasi karya Overkreatif" />
         </div>
       </div>
+      </div>
     </section>
     <!-- Logo Cloud -->
-    <section class="bg-surface-container-low py-16">
+    <section class="bg-surface-container-low py-16 clients">
       <div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop">
         <p class="text-label-caps font-label-caps text-on-surface-variant mb-stack-lg uppercase tracking-widest text-center" data-reveal="fade">Dipercaya bisnis dari berbagai industri</p>
-        <div class="flex flex-wrap justify-center items-center gap-10 opacity-40 imggray" data-marquee data-reveal="fade">
-          <div><img class="lazy-img is-loading" loading="lazy" decoding="async" src="img/24.webp" width="300" height="210" alt="" /></div>
-          <div><img class="lazy-img is-loading" loading="lazy" decoding="async" src="img/20.webp" width="300" height="210" alt="" /></div>
-          <div><img class="lazy-img is-loading" loading="lazy" decoding="async" src="img/21.webp" width="300" height="210" alt="" /></div>
-          <div><img class="lazy-img is-loading" loading="lazy" decoding="async" src="img/22.webp" width="300" height="210" alt="" /></div>
-          <div><img class="lazy-img is-loading" loading="lazy" decoding="async" src="img/23.webp" width="300" height="210" alt="" /></div>
-          <div><img class="lazy-img is-loading" loading="lazy" decoding="async" src="img/25.webp" width="300" height="210" alt="" /></div>
-          <div><img class="lazy-img is-loading" loading="lazy" decoding="async" src="img/26.webp" width="300" height="210" alt="" /></div>
-          <div><img class="lazy-img is-loading" loading="lazy" decoding="async" src="img/27.webp" width="300" height="210" alt="" /></div>
-        </div>
+      </div>
+      <div class="flex flex-wrap justify-center items-center gap-10 imggray client-logos" data-marquee>
+        <div><img loading="lazy" decoding="async" src="img/clients/kian-photomorphosis.webp" width="79" height="62" alt="Kian Photomorphosis" /></div>
+        <div><img loading="lazy" decoding="async" src="img/clients/sony.webp" width="169" height="32" alt="Sony" /></div>
+        <div><img loading="lazy" decoding="async" src="img/clients/sjm.webp" width="100" height="55" alt="SJM" /></div>
+        <div><img loading="lazy" decoding="async" src="img/clients/buana-elektronik-grosir.webp" width="62" height="62" alt="PT Buana Elektronik Grosir" /></div>
+        <div><img loading="lazy" decoding="async" src="img/clients/ajs-elektronik.webp" width="134" height="41" alt="AJS Elektronik" /></div>
+        <div><img loading="lazy" decoding="async" src="img/clients/super-motor.webp" width="118" height="46" alt="Super Motor" /></div>
+        <div><img loading="lazy" decoding="async" src="img/clients/pdsa.webp" width="103" height="53" alt="PT Penaja Daya Sukses Abadi" /></div>
+        <div><img loading="lazy" decoding="async" src="img/clients/jayantaka-pratama-amerta.webp" width="111" height="49" alt="Jayantaka Pratama Amerta" /></div>
+        <div><img loading="lazy" decoding="async" src="img/clients/colitte.webp" width="139" height="39" alt="Colitte" /></div>
       </div>
     </section>
 
