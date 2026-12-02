@@ -903,12 +903,15 @@ const netMasks = {
   // keep the centred headline/text area calm, let the net show around it
   center: "radial-gradient(ellipse 58% 42% at 50% 32%, rgba(0,0,0,.12) 0%, rgba(0,0,0,.45) 55%, #000 100%)",
   left: "linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%)",
+  // phones: the text runs edge to edge, so keep the net faint behind it and fuller at the edges
+  small: "linear-gradient(to bottom, #000 0%, rgba(0,0,0,.35) 12%, rgba(0,0,0,.18) 40%, rgba(0,0,0,.3) 75%, #000 100%)",
 };
+const netSmall = window.matchMedia("(max-width: 767px)").matches;
 document.querySelectorAll("[data-net-color]").forEach((hero) =>
   heroNet(hero, {
     color: parseInt(hero.dataset.netColor.replace("#", ""), 16),
-    opacity: parseFloat(hero.dataset.netOpacity || "1"),
-    mask: netMasks[hero.dataset.netMask] || "",
+    opacity: parseFloat(hero.dataset.netOpacity || "1") * (netSmall ? 0.7 : 1),
+    mask: netSmall ? netMasks.small : netMasks[hero.dataset.netMask] || "",
     maxHeight: hero.dataset.netHeight || "",
     isolate: hero.hasAttribute("data-net-isolate"),
   })
