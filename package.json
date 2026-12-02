@@ -1,7 +1,7 @@
 {
   "scripts": {
     "build:css": "tailwindcss -i ./tailwind.input.css -o ./styles.css --minify",
-    "build:motion": "esbuild js/src/motion.js js/src/products-motion.js js/src/vanta-net.js js/src/lottie.js --bundle --minify --format=esm --target=es2019 --outdir=js --entry-names=[name].min --legal-comments=none",
+    "build:motion": "esbuild js/src/motion.js js/src/products-motion.js js/src/vanta-net.js js/src/lottie.js --bundle --minify --format=esm --target=es2019 --outdir=js --entry-names=[name].min --legal-comments=none && node tools/stamp-assets.js",
     "build:products-css": "npx -y tailwindcss@3.4.19 -c products/tailwind.config.cjs -i products/tailwind.input.css --minify --content products/billfolio.html -o products/billfolio.css && npx -y tailwindcss@3.4.19 -c products/tailwind.config.cjs -i products/tailwind.input.css --minify --content products/rentfolio.html -o products/rentfolio.css"
   },
   "dependencies": {
