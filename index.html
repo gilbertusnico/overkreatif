@@ -714,6 +714,14 @@
       @media (min-width:768px){ .svc-lottie{width:260px} }
       @media (min-width:1280px){ .svc-lottie{width:320px;margin-top:2.5rem} }
     </style>
+    <!-- Footer "Kota Digital" animation (data-city, drawn by js/src/footer-city.js) -->
+    <style>
+      .fx-city{position:relative;height:176px;margin-bottom:1.75rem;
+        -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+                mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+      .fx-city canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+      @media (max-width:639px){.fx-city{height:128px;margin-bottom:1.25rem}}
+    </style>
     <!-- Footer links: bigger touch area on touch screens, same layout (padding cancelled by margin) -->
     <style>@media (pointer:coarse){footer a:not([class*="flex"]){display:inline-block;padding-block:5px;margin-block:-5px}}</style>
 </head>
@@ -1403,6 +1411,7 @@
     </section>
     <!-- Footer -->
     <footer class="bg-surface dark:bg-surface-container-low border-t border-outline-variant/30 pt-stack-lg pb-12">
+      <div class="fx-city" data-city data-city-ink="rgba(22,26,44,.55)" data-city-faint="rgba(22,26,44,.26)" data-city-accent="#0052ff" aria-hidden="true"></div>
       <div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-stack-lg mb-24" data-reveal-group="0.08">
           <div class="space-y-6" data-reveal="up">
