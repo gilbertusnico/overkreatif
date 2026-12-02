@@ -240,7 +240,7 @@
         setTimeout(function(){ if(!window.__pmBooted) d.classList.remove('pm-ready'); }, 3000);
       })();
     </script>
-    <link rel="modulepreload" href="../js/products-motion.min.js?v=bd09dc0dce" />
+    <link rel="modulepreload" href="../js/products-motion.min.js?v=4425b3a219" />
     <!-- Lottie feature illustration (data-lottie, played by extras.js) -->
     <style>
       .fx-lottie{display:block;aspect-ratio:4/3;opacity:0;transition:opacity .6s ease;pointer-events:none}
@@ -250,11 +250,13 @@
     </style>
     <!-- Footer "Kota Digital" animation (data-city, drawn by js/src/footer-city.js) -->
     <style>
-      .fx-city{position:relative;height:176px;margin-bottom:1.75rem;
+      .fx-city{position:relative;height:150px;margin-bottom:1.25rem;
         -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
                 mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
       .fx-city canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-      @media (max-width:639px){.fx-city{height:128px;margin-bottom:1.25rem}}
+      @media (max-width:639px){.fx-city{height:100px;margin-bottom:1rem}}
+      /* the strip sits right under the section above: no extra footer padding on top of it */
+      footer:has(> .fx-city){padding-top:.75rem !important}
     </style>
     <!-- Footer links: bigger touch area on touch screens, same layout (padding cancelled by margin) -->
     <style>@media (pointer:coarse){footer a:not([class*="flex"]){display:inline-block;padding-block:5px;margin-block:-5px}}</style>
@@ -810,6 +812,6 @@
         }
 
     </script>
-    <script type="module" src="../js/products-motion.min.js?v=bd09dc0dce"></script>
+    <script type="module" src="../js/products-motion.min.js?v=4425b3a219"></script>
 </body>
 </html>

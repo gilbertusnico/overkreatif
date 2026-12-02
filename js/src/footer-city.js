@@ -309,7 +309,7 @@ function city(box) {
       const type = objFar(i);
       if (!type) continue;
       const x = i * FS + hash(i * 3 + 9) * 120 - farScroll;
-      const y = type === "cloud" ? H * (0.24 + hash(i) * 0.14) : H - (small ? 50 : 66);
+      const y = type === "cloud" ? H * (0.2 + hash(i) * 0.14) : H - (small ? 44 : 62);
       blit(type + ":far", x, y, 0.8);
     }
 
