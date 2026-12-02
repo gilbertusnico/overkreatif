@@ -116,10 +116,18 @@ export function scramble(el, { delay = 0, duration = 0.9 } = {}) {
   const inline = display.startsWith("inline") || /flex|grid/.test(parentDisplay);
   // Text that already wraps (e.g. a long badge on a narrow phone) must keep wrapping, or it
   // would run off the screen while scrambling: hold its box size instead of forcing one line.
+  // Count the text's own lines (not the box height, which includes padding: a one-line pill badge
+  // would otherwise count as two lines and be allowed to wrap while it scrambles).
   const box = el.getBoundingClientRect();
-  const cs = getComputedStyle(el);
-  const lineH = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.25;
-  const multiLine = box.height > lineH * 1.5;
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const fontSize = parseFloat(getComputedStyle(el).fontSize) || 16;
+  const mids = Array.from(range.getClientRects())
+    .filter((r) => r.width > 0 && r.height > 0)
+    .map((r) => r.top + r.height / 2)
+    .sort((a, b) => a - b);
+  // rects whose centres are within half a letter height (text next to an icon) share a line
+  const multiLine = mids.some((m, i) => i > 0 && m - mids[i - 1] > fontSize * 0.6);
   if (inline) {
     el.style.width = box.width + "px";
     if (multiLine) el.style.height = box.height + "px";
