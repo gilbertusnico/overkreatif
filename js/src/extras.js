@@ -160,9 +160,21 @@ export function initNotes(defaults = {}) {
   if (!marks.length) return;
   const still = reduceMotion();
 
+  const small = window.matchMedia("(max-width: 639px)").matches;
   marks.forEach((el) => {
-    const type = el.dataset.annotate || "underline";
-    const color = el.dataset.annotateColor || defaults.color || "#2563eb";
+    // On phones headings wrap tightly: a circle would cut into the line above, so it becomes an
+    // underline unless the markup asks for something else (data-annotate-sm="highlight|none|…").
+    let type = el.dataset.annotate || "underline";
+    if (small) type = el.dataset.annotateSm || (type === "circle" ? "underline" : type);
+    if (type === "none") return;
+    let color = el.dataset.annotateColor || defaults.color || "#2563eb";
+    // a highlight sits on top of the words: a solid colour (e.g. a circle's colour reused on phones)
+    // must become a translucent marker or it would hide them
+    const hex = /^#([0-9a-f]{6})$/i.exec(color);
+    if (type === "highlight" && hex) {
+      const n = parseInt(hex[1], 16);
+      color = `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},.18)`;
+    }
     const heading = el.closest("h1,h2,h3") || el;
     let note = null;
     let shown = false;
@@ -172,13 +184,27 @@ export function initNotes(defaults = {}) {
       // Anchor the mark's SVG to the heading itself, so content loading in above it
       // (lazy images, accordions) moves the heading and its mark together.
       if (getComputedStyle(heading).position === "static") heading.style.position = "relative";
-      return annotate(el, {
+      // A word group animated as one inline-block (e.g. a gradient phrase) has a single box even when
+      // it wraps: mark an inline wrapper inside it instead, so underlines/highlights follow each line.
+      let target = el;
+      if (type !== "circle" && type !== "box" && getComputedStyle(el).display !== "inline") {
+        target = el.querySelector(":scope > .fx-note-line");
+        if (!target) {
+          target = document.createElement("span");
+          target.className = "fx-note-line";
+          while (el.firstChild) target.appendChild(el.firstChild);
+          el.appendChild(target);
+        }
+      }
+      return annotate(target, {
         type,
         color,
         animate: !still,
         animationDuration: type === "highlight" ? 700 : 900,
         strokeWidth: type === "highlight" ? 1 : type === "circle" ? 2 : 2.5,
-        padding: type === "circle" ? [6, 7] : type === "highlight" ? [2, 4] : 3,
+        // highlight: slightly slimmer than the line box, like a marker stroke, so tight display
+        // headings don't get the line above/below painted over
+        padding: type === "circle" ? [6, 7] : type === "highlight" ? [-Math.round(parseFloat(getComputedStyle(target).fontSize) * 0.12), 4] : 3,
         iterations: type === "circle" ? 1 : 2,
         multiline: type === "underline" || type === "highlight",
       });
