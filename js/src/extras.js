@@ -11,7 +11,9 @@ const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)")
 // Chunks live next to the bundle that loaded this code (js/motion.min.js or js/products-motion.min.js).
 const chunk = (name) => {
   const own = document.querySelector('script[type="module"][src*="motion.min.js"]');
-  return new URL(name, own ? own.src : new URL("js/", document.baseURI)).href;
+  // same ?v= cache-busting stamp as the bundle (tools/stamp-assets.js)
+  const v = own ? new URL(own.src).search : "";
+  return new URL(name + v, own ? own.src : new URL("js/", document.baseURI)).href;
 };
 
 // Run fn once the page has fully loaded and the main thread has a quiet moment,
