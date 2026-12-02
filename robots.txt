@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://overkreatif.netlify.app/sitemap.xml
+Sitemap: https://overkreatif.com/sitemap.xml
