@@ -82,7 +82,14 @@ export function heroNet(hero, o = {}) {
     transition: "opacity 1.6s ease",
     overflow: "hidden",
   });
-  if (o.mask) layer.style.webkitMaskImage = layer.style.maskImage = o.mask;
+  if (o.mask) {
+    layer.style.webkitMaskImage = layer.style.maskImage = o.mask;
+    // several mask layers: show the net only where all of them do
+    if (o.mask.includes("), ")) {
+      layer.style.maskComposite = "intersect";
+      layer.style.webkitMaskComposite = "source-in";
+    }
+  }
   if (getComputedStyle(hero).position === "static") hero.style.position = "relative";
   // product heroes sit on a page background: give the layer a stacking context to live in
   if (o.isolate) hero.style.isolation = "isolate";
