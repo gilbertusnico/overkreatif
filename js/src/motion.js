@@ -16,6 +16,7 @@
 import { animate as motionAnimate, scroll, inView, hover } from "motion";
 import { drawInView, rippleFactors, scramble } from "./fx.js";
 import { heroNet, initNotes, initLotties } from "./extras.js";
+import { initFooterCity } from "./footer-city.js";
 import { initLightbox } from "./lightbox.js";
 
 /* Motion commits an animation's final values as inline styles one frame after its
@@ -469,3 +470,4 @@ document.querySelectorAll("[data-net-color]").forEach((hero) =>
 );
 initNotes();
 initLotties();
+initFooterCity();
