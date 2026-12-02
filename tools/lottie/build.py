@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generates the small looping Lottie illustrations used in the product feature sections.
-Hand-built (no external assets), brand colours per product. Output: products/assets/lottie/*.json
+Hand-built (no external assets), brand colours per product. Output: products/assets/lottie/*.json and img/lottie/services-journey.json (homepage)
 
     python3 tools/lottie/build.py
 
@@ -236,6 +236,96 @@ def rentfolio():
     return comp("rentfolio-calendar", 400, 300, layers)
 
 
+# ------------------------------------------------------------------ Homepage: Layanan
+def services():
+    """'Dari ide sampai jalan': one browser window walks through the services, 10 s loop.
+    1 brand mark  2 website layout  3 window becomes a phone (app)  4 chart + trend (marketing)
+    5 shield + check (security) with an AI sparkle."""
+    global OP
+    OP = 300
+    blue, blue2, soft, softer = rgb("#0052ff"), rgb("#6b8cff"), rgb("#e6ecff"), rgb("#f2f5fc")
+    line, white = rgb("#dfe4ee"), rgb("#ffffff")
+    END = 272  # everything fades out here, the loop restarts empty
+
+    def scene(name, shapes, t_in, t_out, p=(0, 0), a=(0, 0), s=None, dur_in=8):
+        return layer(name, shapes, p=p, a=a, s=s if s is not None else 100, o=fade(t_in, t_out, dur_in=dur_in, dur_out=8))
+
+    def bar(name, x, h, t):
+        # grows up from the baseline (anchor at the bottom of the bar)
+        return layer(name, [group(rect(26, h, 5, (0, -h / 2)), fill(blue if h > 80 else blue2))], p=(x, 228),
+                     s=kf((0, [100, 0, 100], "lin"), (t, [100, 0, 100], "back"), (t + 14, [100, 100, 100], "lin")),
+                     o=fade(t, 226, dur_in=2))
+
+    # window ⇄ phone: the frame's own size animates
+    W, P = [300, 206], [116, 206]
+    frame_size = {"a": 1, "k": kf((0, W, "lin"), (116, W, "inout"), (130, P, "lin"), (166, P, "inout"), (180, W, "lin"))["k"]}
+    frame = {"ty": "rc", "d": 1, "s": frame_size, "p": st([0, 0]), "r": st(16)}
+    chrome_o = kf((0, 0, "lin"), (4, 0, "out"), (12, 100, "lin"), (112, 100, "inout"), (120, 0, "lin"),
+                  (176, 0, "inout"), (184, 100, "lin"), (END, 100, "inout"), (END + 10, 0, "lin"))
+
+    star = [(0, -12), (3, -3), (12, 0), (3, 3), (0, 12), (-3, 3), (-12, 0), (-3, -3)]
+    shield = [(0, -42), (34, -30), (34, 2), (0, 42), (-34, 2), (-34, -30)]
+
+    layers = [
+        # 5 · security + AI
+        layer("sparkle-sm", [group(path(star, True), fill(blue2))], p=(288, 118), s=pop(254, over=130, dur=12), o=fade(254, END, dur_in=2, dur_out=8)),
+        layer("sparkle", [group(path(star, True), fill(blue))], p=(266, 92), r=kf((0, 0, "lin"), (246, 0, "inout"), (270, 90, "lin")),
+              s=pop(246, over=135, dur=14), o=fade(246, END, dur_in=2, dur_out=8)),
+        layer("shield-check", [group(path([(-14, 1), (-4, 11), (15, -9)]), trim(draw(244, 12)), stroke(blue, 6))], p=(200, 152), o=fade(244, END, dur_in=1, dur_out=8)),
+        layer("shield", [group(path(shield, True), fill(soft), stroke(blue, 5))], p=(200, 150), s=pop(234, over=110, dur=14), o=fade(234, END, dur_in=3, dur_out=8)),
+        # 4 · marketing: bars + trend line
+        layer("trend-head", [group(path([(-9, -2), (0, 0), (-2, 9)]), stroke(blue, 4))], p=(274, 96), r=st(-40), o=fade(212, 226, dur_in=2)),
+        layer("trend", [group(path([(128, 172), (176, 138), (220, 152), (274, 96)]), trim(draw(198, 16)), stroke(blue, 4))], o=fade(198, 226, dur_in=1)),
+        bar("bar4", 262, 96, 194),
+        bar("bar3", 222, 58, 190),
+        bar("bar2", 182, 72, 186),
+        bar("bar1", 142, 40, 182),
+        # 3 · app: phone screen content
+        layer("app-button", [group(rect(70, 20, 10), fill(blue))], p=(200, 214), s=pop(146, dur=12), o=fade(146, 166, dur_in=2)),
+        scene("app-rows", [
+            group(rect(80, 10, 5, (200, 156)), fill(line)),
+            group(rect(60, 10, 5, (190, 176)), fill(line)),
+            group(rect(80, 34, 8, (200, 118)), fill(soft)),
+        ], 136, 166),
+        scene("app-notch", [group(rect(30, 6, 3, (200, 60)), fill(line))], 130, 166, dur_in=4),
+        # 2 · website: layout blocks
+        scene("web-cards", [
+            group(rect(72, 44, 8, (128, 200)), fill(softer), stroke(line, 2)),
+            group(rect(72, 44, 8, (200, 200)), fill(softer), stroke(line, 2)),
+            group(rect(72, 44, 8, (272, 200)), fill(softer), stroke(line, 2)),
+        ], 88, 112),
+        scene("web-hero-btn", [group(rect(46, 12, 6, (122, 150)), fill(blue))], 82, 112),
+        scene("web-hero-title", [group(rect(104, 10, 5, (152, 128)), fill(blue))], 78, 112),
+        scene("web-hero", [group(rect(244, 62, 10, (200, 138)), fill(soft))], 72, 112),
+        scene("web-nav", [group(rect(30, 7, 3.5, (262, 90)), fill(line)), group(rect(30, 7, 3.5, (300, 90)), fill(line))], 68, 112),
+        # 1 · identity: the "o" mark is drawn, colour dots pop, then the mark docks top-left as the site's logo
+        layer("brand-dots", [
+            group(ellipse(14, (-22, 0)), fill(blue)),
+            group(ellipse(14, (0, 0)), fill(blue2)),
+            group(ellipse(14, (22, 0)), fill(soft)),
+        ], p=(200, 206), s=pop(32, dur=12), o=fade(32, 58, dur_in=2, dur_out=6)),
+        layer("brand-mark", [group(ellipse(56), trim(draw(12, 20)), stroke(blue, 9))],
+              p=kf((0, [200, 140, 0], "lin"), (58, [200, 140, 0], "inout"), (72, [84, 90, 0], "lin")),
+              s=kf((0, [100, 100, 100], "lin"), (58, [100, 100, 100], "inout"), (72, [30, 30, 100], "lin")),
+              o=kf((0, 0, "lin"), (12, 0, "lin"), (13, 100, "lin"), (112, 100, "inout"), (120, 0, "lin"))),
+        # window chrome (dots + divider): hidden while the frame is a phone
+        layer("chrome", [
+            group(ellipse(8, (70, 56)), fill(rgb("#ff8a80"))),
+            group(ellipse(8, (82, 56)), fill(rgb("#ffd166"))),
+            group(ellipse(8, (94, 56)), fill(rgb("#7bd88f"))),
+            group(path([(50, 70), (350, 70)]), stroke(line, 2)),
+        ], o=chrome_o),
+        layer("frame", [group(frame, fill(white), stroke(line, 2))], p=(200, 150),
+              s=kf((0, [94, 94, 100], "lin"), (4, [94, 94, 100], "out"), (16, [100, 100, 100], "lin")),
+              o=kf((0, 0, "lin"), (4, 0, "out"), (12, 100, "lin"), (END, 100, "inout"), (END + 12, 0, "lin"))),
+        layer("shadow", [group(ellipse(240), fill(rgb("#0052ff", 0.07)))], p=(200, 262), s=st([100, 9, 100]),
+              o=kf((0, 0, "lin"), (4, 0, "out"), (12, 100, "lin"), (END, 100, "inout"), (END + 12, 0, "lin"))),
+    ]
+    data = comp("services-journey", 400, 300, layers)
+    OP = 180
+    return data
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     for name, fn in [("stockfolio-boxes", stockfolio), ("billfolio-invoice", billfolio), ("rentfolio-calendar", rentfolio)]:
@@ -243,3 +333,9 @@ if __name__ == "__main__":
         with open(os.path.join(OUT, name + ".json"), "w") as f:
             json.dump(data, f, separators=(",", ":"))
         print(name, os.path.getsize(os.path.join(OUT, name + ".json")), "bytes")
+    # homepage animation lives with the homepage images
+    home = os.path.join(os.path.dirname(__file__), "..", "..", "img", "lottie")
+    os.makedirs(home, exist_ok=True)
+    with open(os.path.join(home, "services-journey.json"), "w") as f:
+        json.dump(services(), f, separators=(",", ":"))
+    print("services-journey", os.path.getsize(os.path.join(home, "services-journey.json")), "bytes")

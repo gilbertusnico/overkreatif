@@ -685,6 +685,16 @@
       @font-face{font-family:"Nunito Fallback R";src:local("Roboto Bold"),local("Roboto-Bold");font-weight:650 1000;size-adjust:107.5%;ascent-override:94%;descent-override:32.8%;line-gap-override:0%}
       .font-\[\'Nunito\'\],.font-body-md,.font-display-lg,.font-headline-md,.font-headline-sm,.font-label-caps{font-family:Nunito,"Nunito Fallback","Nunito Fallback R",ui-sans-serif,system-ui,sans-serif}
     </style>
+    <!-- Lottie in "Layanan" (data-lottie, played by extras.js); the intro column is already sticky on xl -->
+    <style>
+      .fx-lottie{display:block;aspect-ratio:4/3;opacity:0;transition:opacity .6s ease;pointer-events:none}
+      .fx-lottie.is-ready{opacity:1}
+      .fx-lottie svg{display:block}
+      /* translate: the drawing's window starts 12.5% in from the canvas edge; line it up with the text */
+      .svc-lottie{width:210px;margin-top:1.5rem;translate:-12.5% 0}
+      @media (min-width:768px){ .svc-lottie{width:260px} }
+      @media (min-width:1280px){ .svc-lottie{width:320px;margin-top:2.5rem} }
+    </style>
     <!-- Footer links: bigger touch area on touch screens, same layout (padding cancelled by margin) -->
     <style>@media (pointer:coarse){footer a:not([class*="flex"]){display:inline-block;padding-block:5px;margin-block:-5px}}</style>
 </head>
@@ -1069,6 +1079,7 @@
           <p class="text-label-caps font-label-caps text-primary-container mb-2" data-scramble>LAYANAN KAMI</p>
           <h2 class="text-headline-md font-extrabold mb-6">Apa saja yang bisa <span class="text-primary-container" data-annotate="circle" data-annotate-color="#0052ff">kami bantu.</span></h2>
           <p class="text-on-surface-variant">Mulai dari logo, website, sampai sistem yang jalan di belakang layar. Pilih yang kamu butuhkan, atau kami bantu tentukan.</p>
+          <div class="fx-lottie svc-lottie" data-lottie="img/lottie/services-journey.json" data-lottie-speed="0.85" data-lottie-still="262" aria-hidden="true"></div>
         </div>
         <div class="xl:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6" data-reveal-group="0.08" data-reveal-ripple>
           <article data-reveal="up" class="p-8 rounded-3xl bg-surface-container-low hover:bg-surface-container-high transition-colors poin-service">
