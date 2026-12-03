@@ -1,27 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- lastmod = the date a page's content last really changed. Update it only for pages you edit
+     (a JS version stamp alone does not count). changefreq/priority are left out: Google and Bing ignore them. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://overkreatif.com/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://overkreatif.com/products/stockfolio.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://overkreatif.com/products/billfolio.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://overkreatif.com/products/rentfolio.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
   </url>
 </urlset>
