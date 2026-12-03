@@ -50,6 +50,8 @@
 - **Produk:** hero 3D + NET, badge hero, lightbox screenshot, nav indicator, Lottie di section fitur, footer animasi.
 - **Menu mobile:** keempat halaman satu gaya (baris + chevron, animasi stagger, backdrop redup, CTA tombol).
 - **Font:** fallback Nunito yang ukurannya disamakan (Arial/Roboto) di index & StockFolio, untuk mengurangi CLS.
+- **Sitemap & llms.txt:** `lastmod` di `sitemap.xml` diisi tanggal konten halaman benar-benar berubah (stamp `?v=` saja tidak dihitung); tanpa changefreq/priority. `llms.txt` (Inggris) berisi ringkasan agensi, produk, dan FAQ; perbarui kalau ada halaman atau fitur baru.
+- **Breadcrumb:** halaman produk punya `BreadcrumbList` (Overkreatif > Nama Produk), dirujuk dari WebPage lewat `breadcrumb`.
 - **JSON-LD:** daftar produk di homepage berupa ListItem (position/name/url), **tanpa tipe Product** (Google mewajibkan harga/rating untuk Product). Halaman produk memakai SoftwareApplication.
 
 ## Cara tes
