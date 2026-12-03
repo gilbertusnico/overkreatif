@@ -67,5 +67,4 @@
 ## Menunggu data dari user
 - **Harga produk**, untuk `offers` di SoftwareApplication. **Jangan pernah mengarang rating atau ulasan.**
 - Deskripsi singkat per proyek portofolio, dan gambar besar untuk 4 proyek kecil (sekarang 700px).
-- Verifikasi jawaban FAQ StockFolio (multi-gudang, stok opname).
 - **Opsional:** gambar hero homepage versi HP yang lebih kecil, untuk LCP live (~2.8s).
