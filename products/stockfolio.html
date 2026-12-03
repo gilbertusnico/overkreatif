@@ -368,6 +368,13 @@
         .sf-card-lottie{position:absolute;right:104px;top:50%;width:210px;margin:0;translate:0 -46%}
       }
     </style>
+    <!-- Mobile menu: no movement under reduced motion -->
+    <style>
+      @media (prefers-reduced-motion: reduce){
+        .mobile-menu-panel,.mobile-menu-panel a,header nav,header nav a{transition:none !important;transform:none !important}
+        .mn-anim svg,button.menu-toggle svg{animation:none !important}
+      }
+    </style>
     <!-- Footer "Kota Digital" animation (data-city, drawn by js/src/footer-city.js) -->
     <style>
       .fx-city{position:relative;height:150px;margin-bottom:1.25rem;
@@ -854,13 +861,52 @@
       }
 
       header.mobile-open nav a {
-        display: block;
-        padding: 1.25rem 1.25rem;
-        border-bottom: 1px solid rgba(0,0,0,0.07);
-        font-size: 1.05rem;
-        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0 20px;
+        padding: 14px 2px !important;
+        border-radius: 0 !important;
+        border-bottom: 1px solid rgba(17,17,17,0.08);
+        font-size: 1rem !important;
+        font-weight: 700 !important;
         color: inherit;
+        background: none !important;
         text-align: left;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity .12s ease, transform .12s ease;
+      }
+      header.mobile-open nav a:last-child { border-bottom: 0; }
+      header.mobile-open nav a::after {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-top: 2px solid currentColor;
+        border-right: 2px solid currentColor;
+        transform: rotate(45deg);
+        opacity: .3;
+      }
+      /* rows rise in one after another; on close they fade with the sheet */
+      header.mobile-open nav.mobile-visible a {
+        opacity: 1;
+        transform: none;
+        transition: opacity .32s cubic-bezier(.22,1,.36,1) calc(50ms + var(--i, 0) * 32ms), transform .42s cubic-bezier(.22,1,.36,1) calc(50ms + var(--i, 0) * 32ms);
+      }
+      header.mobile-open nav a:nth-child(2) { --i: 1; }
+      header.mobile-open nav a:nth-child(3) { --i: 2; }
+      header.mobile-open nav a:nth-child(4) { --i: 3; }
+      header.mobile-open nav a:nth-child(5) { --i: 4; }
+      header.mobile-open nav a:nth-child(6) { --i: 5; }
+      /* dim the page below the sheet (the shadow is clipped so the header row above stays clear) */
+      header.mobile-open nav.mobile-overlay {
+        box-shadow: 0 0 0 100vmax rgba(17,17,17,0);
+        clip-path: inset(0 -100vmax -100vmax -100vmax);
+        transition: opacity .16s ease, transform .18s ease, box-shadow .2s ease;
+      }
+      header.mobile-open nav.mobile-overlay.mobile-visible {
+        box-shadow: 0 0 0 100vmax rgba(17,17,17,0.28);
+        transition: opacity .26s cubic-bezier(.22,1,.36,1), transform .34s cubic-bezier(.22,1,.36,1), box-shadow .3s ease;
       }
 
       /* preserve header at top so X stays visible */
@@ -869,8 +915,8 @@
       }
 
       /* simple transform for hamburger -> X button */
-      button.menu-toggle{transition: transform 240ms cubic-bezier(0.4, 0, 0.2, 1);}
-      button.menu-toggle.open{transform: rotate(90deg);}
+      button.menu-toggle svg{animation: mn-ico .3s cubic-bezier(.22,1,.36,1);}
+      @keyframes mn-ico{from{transform: rotate(-90deg) scale(.6); opacity: 0;}}
     }
     </style>
     <script>
@@ -1058,6 +1104,21 @@
       window.addEventListener('resize', scheduleUpdate, { passive: true });
       updateActive();
     })();
+    </script>
+    <!-- Mobile menu: a tap on the dimmed page only closes the menu (it must not also press what is underneath) -->
+    <script>
+      (function () {
+        var nav = document.querySelector('header nav');
+        var btn = document.querySelector('header button.menu-toggle, header button[aria-label="Buka menu"]');
+        if (!nav || !btn) return;
+        document.addEventListener('click', function (e) {
+          if (btn.getAttribute('aria-expanded') !== 'true') return;
+          if (nav.contains(e.target) || btn.contains(e.target)) return;
+          e.preventDefault();
+          e.stopPropagation();
+          btn.click();
+        }, true);
+      })();
     </script>
       <script type="module" src="../js/products-motion.min.js?v=4425b3a219"></script>
 </body>

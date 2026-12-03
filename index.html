@@ -141,9 +141,6 @@
         overflow: hidden;
       }
 
-      #mobile-nav-overlay {
-        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      }
 
       /* Scroll-lock works on all viewport sizes (not just mobile) when the menu is open */
       body.mobile-menu-active {
@@ -714,6 +711,38 @@
       @media (min-width:768px){ .svc-lottie{width:260px} }
       @media (min-width:1280px){ .svc-lottie{width:320px;margin-top:2.5rem} }
     </style>
+    <!-- Mobile menu (homepage): simple full-screen sheet, rows with hairlines, staggered entrance -->
+    <style>
+      .mnav{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:#f9f9f9;
+        padding:0 24px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;
+        opacity:0;transform:translateY(-10px);transition:opacity .18s ease,transform .2s ease}
+      .mnav[hidden]{display:none}
+      .mnav.is-open{opacity:1;transform:none;transition:opacity .28s cubic-bezier(.22,1,.36,1),transform .36s cubic-bezier(.22,1,.36,1)}
+      .mnav__top{display:flex;align-items:center;justify-content:space-between;min-height:81px}
+      .mnav__logo img{display:block}
+      .mnav__close{display:grid;place-items:center;width:44px;height:44px;border-radius:999px;border:1px solid rgba(17,17,17,.1);background:#fff;color:#1b1c1c}
+      .mnav__close .icon{font-size:22px}
+      .mnav.is-open .mnav__close{animation:mnav-spin .35s cubic-bezier(.22,1,.36,1)}
+      @keyframes mnav-spin{from{transform:rotate(-90deg) scale(.7);opacity:0}}
+      .mnav__list{display:flex;flex-direction:column;margin-top:8px;border-top:1px solid rgba(17,17,17,.08)}
+      .mnav__link{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 2px;
+        font-family:Nunito,"Nunito Fallback","Nunito Fallback R",ui-sans-serif,system-ui,sans-serif;font-size:1.125rem;font-weight:700;color:#1b1c1c;
+        border-bottom:1px solid rgba(17,17,17,.08);-webkit-tap-highlight-color:transparent}
+      .mnav__arrow{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.3;transition:transform .2s ease,opacity .2s ease}
+      .mnav__link:active{color:#0052ff}
+      .mnav__link:active .mnav__arrow{opacity:1;transform:translateX(3px)}
+      .mnav__foot{margin-top:auto;padding-top:28px}
+      .mnav__cta{display:block;text-align:center;padding:15px 20px;border-radius:999px;background:#0052ff;color:#fff;font-weight:800;font-size:1rem}
+      .mnav__meta{display:flex;justify-content:center;gap:10px;margin-top:14px;font-size:.875rem;color:#5f5e5e}
+      .mnav__meta a{padding:4px 0}
+      /* entrance: rows rise in one after another; exit: everything fades together */
+      .mnav__link,.mnav__foot{opacity:0;transform:translateY(10px);transition:opacity .15s ease,transform .15s ease}
+      .mnav.is-open .mnav__link,.mnav.is-open .mnav__foot{opacity:1;transform:none;
+        transition:opacity .35s cubic-bezier(.22,1,.36,1) calc(70ms + var(--i,0) * 35ms),transform .45s cubic-bezier(.22,1,.36,1) calc(70ms + var(--i,0) * 35ms)}
+      @media (prefers-reduced-motion: reduce){
+        .mnav,.mnav *{transition:none !important;animation:none !important;transform:none !important}
+      }
+    </style>
     <!-- Footer "Kota Digital" animation (data-city, drawn by js/src/footer-city.js) -->
     <style>
       .fx-city{position:relative;height:150px;margin-bottom:1.25rem;
@@ -799,25 +828,24 @@
         </button>
       </nav>
     </header>
-    <!-- Mobile Nav Overlay -->
-    <div class="fixed inset-0 z-[60] bg-surface translate-x-full lg:hidden" id="mobile-nav-overlay">
-      <div class="flex flex-col h-full p-margin-mobile" id="close-menu">
-        <div class="flex justify-between items-center mb-12">
-          <div class="text-headline-sm font-headline-sm font-black tracking-tighter"></div>
-          <button aria-label="Tutup menu" class="p-2 text-on-surface"><svg class="icon text-[32px]" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg></button>
-        </div>
-        <div class="flex flex-col gap-8">
-          <a class="text-headline-md font-headline-md text-on-surface-variant" href="#produk">Produk</a>
-          <a class="text-headline-md font-headline-md text-on-surface-variant" href="#about">Tentang</a>
-          <a class="text-headline-md font-headline-md text-on-surface-variant" href="#work">Portofolio</a>
-          <a class="text-headline-md font-headline-md text-on-surface-variant" href="#services">Layanan</a>
-          <a class="text-headline-md font-headline-md text-on-surface-variant" href="#think">Cara Kami Berpikir</a>
-          <a class="text-headline-md font-headline-md text-on-surface-variant" href="#system">Proses Kami</a>
-          <a class="text-headline-md font-headline-md text-on-surface-variant" href="#faq">FAQ</a>
-        </div>
-        <div class="mt-auto pt-12">
-          <a class="w-full bg-primary text-on-primary py-5 rounded-full text-headline-sm font-headline-sm active:scale-[0.98] transition-all" href="mailto:overkreatif@gmail.com" style="width: 100%;display: block;text-align: center;">Hubungi Kami</a>
-        </div>
+    <!-- Mobile Nav Overlay (opened by #hamburger-toggle; animation + focus handling in the menu script below) -->
+    <div class="mnav lg:hidden" id="mobile-nav-overlay" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+      <div class="mnav__top">
+        <a href="#" class="mnav__logo" aria-label="Overkreatif"><img src="img/logo.webp" width="200" height="99" alt="" class="logo" /></a>
+        <button type="button" class="mnav__close" id="close-menu" aria-label="Tutup menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg></button>
+      </div>
+      <nav class="mnav__list" aria-label="Menu utama">
+        <a class="mnav__link" href="#produk" style="--i:0"><span>Produk</span><svg class="mnav__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="mnav__link" href="#about" style="--i:1"><span>Tentang</span><svg class="mnav__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="mnav__link" href="#work" style="--i:2"><span>Portofolio</span><svg class="mnav__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="mnav__link" href="#services" style="--i:3"><span>Layanan</span><svg class="mnav__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="mnav__link" href="#think" style="--i:4"><span>Cara Kami Berpikir</span><svg class="mnav__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="mnav__link" href="#system" style="--i:5"><span>Proses Kami</span><svg class="mnav__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="mnav__link" href="#faq" style="--i:6"><span>FAQ</span><svg class="mnav__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </nav>
+      <div class="mnav__foot" style="--i:7">
+        <a class="mnav__cta" href="mailto:overkreatif@gmail.com">Hubungi Kami</a>
+        <p class="mnav__meta"><a href="mailto:overkreatif@gmail.com">overkreatif@gmail.com</a><span aria-hidden="true">·</span><a href="https://www.instagram.com/overkreatif/" target="_blank" rel="noopener">@overkreatif</a></p>
       </div>
     </div>
 
@@ -1502,30 +1530,40 @@
       update();
     })();
 
-    // Mobile menu logic (Escape-to-close, auto-close on link tap, aria state)
+    // Mobile menu: fade/slide in with staggered items, quicker exit; focus moves into the menu and
+    // back to the hamburger; Escape, the close button and any link close it; page scroll is locked.
     (function(){
       var hamburger = document.getElementById('hamburger-toggle');
-      var closeMenu = document.getElementById('close-menu');
+      var closeBtn = document.getElementById('close-menu');
       var overlay = document.getElementById('mobile-nav-overlay');
-      if(!hamburger || !closeMenu || !overlay) return;
+      if(!hamburger || !closeBtn || !overlay) return;
+      var hideTimer;
       function openMenu(){
-        overlay.classList.remove('translate-x-full');
+        clearTimeout(hideTimer);
+        overlay.hidden = false;
+        overlay.getBoundingClientRect(); // let the closed state paint first so the entrance animates
+        overlay.classList.add('is-open');
         document.body.classList.add('mobile-menu-active');
         hamburger.setAttribute('aria-expanded','true');
+        setTimeout(function(){ closeBtn.focus({ preventScroll: true }); }, 60);
       }
-      function closeMenuFn(){
-        overlay.classList.add('translate-x-full');
+      function closeMenuFn(returnFocus){
+        if(overlay.hidden) return;
+        overlay.classList.remove('is-open');
         document.body.classList.remove('mobile-menu-active');
         hamburger.setAttribute('aria-expanded','false');
+        hideTimer = setTimeout(function(){ overlay.hidden = true; }, 220);
+        if(returnFocus) hamburger.focus({ preventScroll: true });
       }
       hamburger.setAttribute('aria-expanded','false');
       hamburger.setAttribute('aria-controls','mobile-nav-overlay');
       hamburger.addEventListener('click', openMenu);
-      closeMenu.addEventListener('click', closeMenuFn);
-      overlay.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListener('click', closeMenuFn); });
+      closeBtn.addEventListener('click', function(){ closeMenuFn(true); });
+      overlay.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ closeMenuFn(false); }); });
       document.addEventListener('keydown', function(e){
-        if(e.key === 'Escape' && !overlay.classList.contains('translate-x-full')) closeMenuFn();
+        if(e.key === 'Escape' && !overlay.hidden) closeMenuFn(true);
       });
+      window.matchMedia('(min-width: 1024px)').addEventListener('change', function(m){ if(m.matches) closeMenuFn(false); });
     })();
 
     // NOTE: Removed dead IntersectionObserver blocks — no element in this page uses
