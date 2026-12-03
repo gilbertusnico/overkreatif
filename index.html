@@ -447,7 +447,7 @@
         setTimeout(function(){ if(!window.__motionBooted) d.classList.remove('motion-ready'); }, 3000);
       })();
     </script>
-    <link rel="modulepreload" href="js/motion.min.js?v=4425b3a219" />
+    <link rel="modulepreload" href="js/motion.min.js?v=c7c956d60a" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -695,6 +695,57 @@
       .svc-lottie{width:220px;margin:1.5rem auto 0}
       @media (min-width:768px){ .svc-lottie{width:260px} }
       @media (min-width:1280px){ .svc-lottie{width:320px;margin-top:2.5rem} }
+    </style>
+    <!-- Portfolio: 4 featured projects as stacking cards, 4 more in a polished grid -->
+    <style>
+      .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+      .work-stack{position:relative;display:flex;flex-direction:column;gap:6vh}
+      .stack-card{position:sticky;top:calc(90px + var(--i) * 12px);transform-origin:50% 0}
+      .stack-card__inner{position:relative;display:grid;grid-template-columns:1fr;overflow:hidden;cursor:pointer;
+        background:#fff;border:1px solid rgba(17,17,17,.07);border-radius:24px;
+        box-shadow:0 28px 60px -32px rgba(2,6,23,.28),0 2px 6px rgba(2,6,23,.04)}
+      /* dims a card as the next one slides over it (set from the scroll position) */
+      .stack-card__inner::after{content:"";position:absolute;inset:0;background:#0b1020;opacity:var(--dim,0);pointer-events:none}
+      .stack-card__media{position:relative;overflow:hidden;aspect-ratio:16/9;background:#eef0f4}
+      .stack-card__media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+      .stack-card__info{display:flex;flex-direction:column;gap:10px;padding:18px 20px 20px}
+      .stack-card__num{display:none;font-size:.8125rem;font-weight:700;letter-spacing:.08em;color:#8a8a8a}
+      .stack-card__num span{color:#0052ff}
+      .stack-card__kind{margin:0 0 4px;font-size:.6875rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#0047d1}
+      .stack-card__title h3{margin:0;font-size:1.5rem;font-weight:900;line-height:1.08;letter-spacing:-.015em;color:#1b1c1c}
+      .stack-card__cta{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:.9375rem;font-weight:800;color:#0052ff}
+      .stack-card__cta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s ease}
+      @media (min-width:1024px){
+        .work-stack{gap:8vh}
+        .stack-card{top:calc(96px + var(--i) * 16px)}
+        .stack-card__inner{grid-template-columns:1.45fr 1fr;border-radius:28px}
+        .stack-card__info{justify-content:space-between;gap:24px;padding:34px 38px}
+        .stack-card__num{display:block}
+        .stack-card__title h3{font-size:clamp(2rem,2.7vw,2.75rem)}
+        .stack-card__cta{padding:12px 20px;border-radius:999px;border:1px solid rgba(17,17,17,.12);color:#1b1c1c;
+          transition:background .25s ease,color .25s ease,border-color .25s ease}
+      }
+      @media (hover:hover){
+        .stack-card__inner:hover .stack-card__media img{transform:scale(1.035)}
+        .stack-card__inner:hover .stack-card__cta svg{transform:translateX(4px)}
+      }
+      @media (hover:hover) and (min-width:1024px){
+        .stack-card__inner:hover .stack-card__cta{background:#0052ff;border-color:#0052ff;color:#fff}
+      }
+
+      .work-more__label{margin:72px 0 20px;font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#5f5e5e}
+      .work-more .work-tag{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;background:rgba(0,82,255,.07);
+        color:#0047d1 !important;font-size:.75rem;font-weight:700;letter-spacing:.02em}
+      .work-arrow{flex:none;display:grid;place-items:center;width:36px;height:36px;margin-top:2px;border-radius:999px;
+        border:1px solid rgba(17,17,17,.12);color:#1b1c1c;transition:background .25s ease,color .25s ease,border-color .25s ease}
+      .work-arrow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s ease}
+      @media (hover:hover){
+        .work-more .card:hover .work-arrow{background:#0052ff;border-color:#0052ff;color:#fff}
+        .work-more .card:hover .work-arrow svg{transform:translate(2px,-2px)}
+      }
+      @media (prefers-reduced-motion: reduce){
+        .stack-card__media img,.stack-card__cta svg,.work-arrow svg{transition:none !important;transform:none !important}
+      }
     </style>
     <!-- Mobile menu (homepage): simple full-screen sheet, rows with hairlines, staggered entrance -->
     <style>
@@ -1018,100 +1069,120 @@
           <h2 class="text-headline-md md:text-5xl font-black">Beberapa proyek yang <span class="text-primary-container" data-annotate="highlight" data-annotate-color="rgba(37,99,235,.16)">pernah kami kerjakan.</span></h2>
         </div>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md" data-reveal-group="0.14">
-        <!-- Project Card 1 -->
-        <div class="group card" data-reveal="card">
-          <div class="bg-surface-container rounded-2xl overflow-hidden mb-6 aspect-video relative">
-            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 lazy-img is-loading" loading="lazy" decoding="async" src="img/colitte.webp" width="840" height="473" alt="Sistem identitas merek Colitte oleh Overkreatif" />
-          </div>
-          <div class="flex justify-between items-center">
-            <div>
-              <h3 class="font-headline-sm text-headline-sm">Colitte</h3>
-              <p class="text-on-surface-variant">Identitas Merek</p>
+      <div class="work-stack">
+        <div class="stack-card card" data-stack-card style="--i:0">
+          <div class="stack-card__inner" data-reveal="card">
+            <div class="stack-card__media">
+              <img loading="lazy" decoding="async" src="img/work/colitte-840.webp" srcset="img/work/colitte-840.webp 840w, img/work/colitte-1400.webp 1400w, img/work/colitte-1672.webp 1672w" sizes="(min-width: 1024px) 60vw, 100vw" width="1672" height="941" alt="Sistem identitas merek Colitte oleh Overkreatif" />
+            </div>
+            <div class="stack-card__info">
+              <p class="stack-card__num"><span>01</span> / 04</p>
+              <div class="stack-card__title">
+                <p class="stack-card__kind">Identitas Merek</p>
+                <h3>Colitte</h3>
+                <p class="sr-only">Identitas Merek</p>
+              </div>
+              <span class="stack-card__cta">Lihat proyek <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </div>
           </div>
         </div>
-        <!-- Project Card 2 -->
-        <div class="group card" data-reveal="card">
-          <div class="bg-surface-container rounded-2xl overflow-hidden mb-6 aspect-video relative">
-            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" decoding="async" src="img/jalenta.webp" width="840" height="473" alt="Sistem identitas merek Jalenta oleh Overkreatif" />
-          </div>
-          <div class="flex justify-between items-center">
-            <div>
-              <h3 class="font-headline-sm text-headline-sm">Jalenta</h3>
-              <p class="text-on-surface-variant">Identitas Merek</p>
+        <div class="stack-card card" data-stack-card style="--i:1">
+          <div class="stack-card__inner" data-reveal="card">
+            <div class="stack-card__media">
+              <img loading="lazy" decoding="async" src="img/work/jalenta-840.webp" srcset="img/work/jalenta-840.webp 840w, img/work/jalenta-1400.webp 1400w, img/work/jalenta-1672.webp 1672w" sizes="(min-width: 1024px) 60vw, 100vw" width="1672" height="941" alt="Sistem identitas merek Jalenta oleh Overkreatif" />
+            </div>
+            <div class="stack-card__info">
+              <p class="stack-card__num"><span>02</span> / 04</p>
+              <div class="stack-card__title">
+                <p class="stack-card__kind">Identitas Merek</p>
+                <h3>Jalenta</h3>
+                <p class="sr-only">Identitas Merek</p>
+              </div>
+              <span class="stack-card__cta">Lihat proyek <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </div>
           </div>
         </div>
-        <!-- Project Card 3 -->
-        <div class="group card" data-reveal="card">
-          <div class="bg-surface-container rounded-2xl overflow-hidden mb-6 aspect-video relative">
-            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" decoding="async" src="img/sjm.webp" width="840" height="473" alt="Desain dan pengembangan website SJM oleh Overkreatif" />
-          </div>
-          <div class="flex justify-between items-center">
-            <div>
-              <h3 class="font-headline-sm text-headline-sm">SJM</h3>
-              <p class="text-on-surface-variant">Desain &amp; Pembuatan Website</p>
+        <div class="stack-card card" data-stack-card style="--i:2">
+          <div class="stack-card__inner" data-reveal="card">
+            <div class="stack-card__media">
+              <img loading="lazy" decoding="async" src="img/work/sjm-840.webp" srcset="img/work/sjm-840.webp 840w, img/work/sjm-1400.webp 1400w, img/work/sjm-1672.webp 1672w" sizes="(min-width: 1024px) 60vw, 100vw" width="1672" height="941" alt="Desain dan pengembangan website SJM oleh Overkreatif" />
+            </div>
+            <div class="stack-card__info">
+              <p class="stack-card__num"><span>03</span> / 04</p>
+              <div class="stack-card__title">
+                <p class="stack-card__kind">Desain &amp; Pembuatan Website</p>
+                <h3>SJM</h3>
+                <p class="sr-only">Desain &amp; Pembuatan Website</p>
+              </div>
+              <span class="stack-card__cta">Lihat proyek <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </div>
           </div>
         </div>
-        <!-- Project Card 4 -->
-        <div class="group card" data-reveal="card">
-          <div class="bg-surface-container rounded-2xl overflow-hidden mb-6 aspect-video relative">
-            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" decoding="async" src="img/kordate.webp" width="840" height="473" alt="Desain dan pengembangan website Kordate oleh Overkreatif" />
-          </div>
-          <div class="flex justify-between items-center">
-            <div>
-              <h3 class="font-headline-sm text-headline-sm">Kordate</h3>
-              <p class="text-on-surface-variant">Desain &amp; Pembuatan Website</p>
+        <div class="stack-card card" data-stack-card style="--i:3">
+          <div class="stack-card__inner" data-reveal="card">
+            <div class="stack-card__media">
+              <img loading="lazy" decoding="async" src="img/work/kordate-840.webp" srcset="img/work/kordate-840.webp 840w, img/work/kordate-1400.webp 1400w, img/work/kordate-1672.webp 1672w" sizes="(min-width: 1024px) 60vw, 100vw" width="1672" height="941" alt="Desain dan pengembangan website Kordate oleh Overkreatif" />
+            </div>
+            <div class="stack-card__info">
+              <p class="stack-card__num"><span>04</span> / 04</p>
+              <div class="stack-card__title">
+                <p class="stack-card__kind">Desain &amp; Pembuatan Website</p>
+                <h3>Kordate</h3>
+                <p class="sr-only">Desain &amp; Pembuatan Website</p>
+              </div>
+              <span class="stack-card__cta">Lihat proyek <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </div>
           </div>
         </div>
       </div>
-      <br />
-      <div class="grid grid-cols-1 lg:grid-cols-4 md:grid-cols-2 gap-stack-md" data-reveal-group="0.1">
+      <p class="work-more__label" data-reveal="fade">Proyek lainnya</p>
+      <div class="grid grid-cols-1 lg:grid-cols-4 md:grid-cols-2 gap-stack-md work-more" data-reveal-group="0.1">
         <div class="group card" data-reveal="card">
           <div class="bg-surface-container rounded-2xl overflow-hidden mb-6 aspect-video relative">
             <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" decoding="async" src="img/jayantaka.webp" width="700" height="394" alt="Sistem identitas merek Jayantaka Pratama Amerta oleh Overkreatif" />
           </div>
-          <div class="flex justify-between items-center">
+          <div class="flex justify-between items-start gap-4">
             <div>
               <h3 class="font-headline-sm text-headline-sm">Jayantaka Pratama Amerta</h3>
-              <p class="text-on-surface-variant">Identitas Merek</p>
+              <p class="text-on-surface-variant work-tag">Identitas Merek</p>
             </div>
+            <span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
           </div>
         </div>
         <div class="group card" data-reveal="card">
           <div class="bg-surface-container rounded-2xl overflow-hidden mb-6 aspect-video relative">
             <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" decoding="async" src="img/pdsa.webp" width="700" height="394" alt="Sistem identitas merek PDSA oleh Overkreatif" />
           </div>
-          <div class="flex justify-between items-center">
+          <div class="flex justify-between items-start gap-4">
             <div>
               <h3 class="font-headline-sm text-headline-sm">PDSA</h3>
-              <p class="text-on-surface-variant">Identitas Merek</p>
+              <p class="text-on-surface-variant work-tag">Identitas Merek</p>
             </div>
+            <span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
           </div>
         </div>
         <div class="group card" data-reveal="card">
           <div class="bg-surface-container rounded-2xl overflow-hidden mb-6 aspect-video relative">
             <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" decoding="async" src="img/findcontact.webp" width="700" height="394" alt="Desain aplikasi mobile Find Contact oleh Overkreatif" />
           </div>
-          <div class="flex justify-between items-center">
+          <div class="flex justify-between items-start gap-4">
             <div>
               <h3 class="font-headline-sm text-headline-sm">Find Contact</h3>
-              <p class="text-on-surface-variant">Desain Aplikasi Mobile</p>
+              <p class="text-on-surface-variant work-tag">Desain Aplikasi Mobile</p>
             </div>
+            <span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
           </div>
         </div>
         <div class="group card" data-reveal="card">
           <div class="bg-surface-container rounded-2xl overflow-hidden mb-6 aspect-video relative">
             <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" decoding="async" src="img/landmark.webp" width="700" height="394" alt="Desain gim mobile Landmark Master oleh Overkreatif" />
           </div>
-          <div class="flex justify-between items-center">
+          <div class="flex justify-between items-start gap-4">
             <div>
               <h3 class="font-headline-sm text-headline-sm">Landmark Master</h3>
-              <p class="text-on-surface-variant">Desain Gim Mobile</p>
+              <p class="text-on-surface-variant work-tag">Desain Gim Mobile</p>
             </div>
+            <span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
           </div>
         </div>
       </div>
@@ -1704,7 +1775,7 @@
 
     })();
     </script>
-    <script type="module" src="js/motion.min.js?v=4425b3a219"></script>
+    <script type="module" src="js/motion.min.js?v=c7c956d60a"></script>
   </body>
 
 </html>
