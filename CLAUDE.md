@@ -1,0 +1,69 @@
+# Overkreatif website: catatan untuk Claude
+
+## Proyek & alur kerja
+- **Situs statis.** Live di **https://overkreatif.com** (Netlify, tanpa www).
+- **Redirect (`_redirects`):** `overkreatif.netlify.app` dan `www.overkreatif.com` dialihkan 301 ke domain utama.
+- **Alur:** reset branch kerja ke `origin/main` → commit → push → PR → merge. User biasanya minta "bikin PR terus merge".
+- **GitHub:** PR dan merge lewat `gh api` REST, misalnya `gh api repos/gilbertusnico/overkreatif/pulls -f title=... -f head=... -f base=main` lalu `gh api -X PUT .../pulls/N/merge -f merge_method=merge`.
+- **Environment cloud "overkreatif":** boleh akses `overkreatif.com`, `www.overkreatif.com`, dan `overkreatif.netlify.app`, jadi Lighthouse bisa dijalankan ke situs live. Host lain (googletagmanager, pagespeed.web.dev) diblokir, dan API PageSpeed sering kena kuota 429.
+- **Gaya komunikasi:** Bahasa Indonesia santai ("gw/lu"). Copy website pakai "kamu", santai tapi profesional.
+- **Desain jangan diubah tanpa diminta.** Animasi dan peningkatan boleh. Untuk fitur besar, user sering minta diskusi dulu ("jgn eksekusi dulu"): kasih opsi + rekomendasi, tunggu keputusan.
+
+## Struktur & build
+- **`index.html`:** Tailwind v4 prebuilt → `styles.css` (`npm run build:css`). Banyak `<style>` inline di `<head>`.
+- **`products/stockfolio.html`:** CSS hasil build Lovable (`products/style.css`), **jangan di-build ulang**.
+- **`products/billfolio.html`, `products/rentfolio.html`:** Tailwind v3 → `products/billfolio.css` & `rentfolio.css` (`npm run build:products-css`). Link CSS harus tetap **sebelum** `<style>` halaman.
+- **JS** (esbuild, `npm run build:motion`):
+  - Setelah build, `tools/stamp-assets.js` otomatis menambah `?v=<hash semua JS>` ke `<script>`/`modulepreload` di keempat HTML.
+  - **Selalu commit keempat HTML setelah build**, karena hash-nya berubah di semua halaman.
+  - File JS:
+    - `js/src/motion.js` → `js/motion.min.js` (homepage)
+    - `js/src/products-motion.js` → `js/products-motion.min.js` (3 halaman produk)
+    - `js/src/fx.js`: ikon draw (`drawInView`, digambar ulang tiap kali masuk layar), ripple, `scramble` (menghitung baris dari line box teks, bukan tinggi kotak)
+    - `js/src/lightbox.js`: lightbox + kursor "Lihat"
+    - `js/src/extras.js`: `heroNet` (Vanta NET, mulai setelah interaksi pertama, 30fps, mask per halaman), `initNotes` (Rough Notation `[data-annotate]`, `data-annotate-sm`, lingkaran → garis bawah di <640px), `initLotties` (`[data-lottie]`)
+    - `js/src/vanta-net.js` → `js/vanta-net.min.js` (Vanta + three r134 yang dipangkas, `VertexColors: true`)
+    - `js/src/lottie.js` → `js/lottie.min.js` (lottie_light)
+    - `js/src/footer-city.js`: animasi footer "Kota Digital" (canvas, bola AI ikut kursor di desktop), dipasang lewat `[data-city]` di semua footer
+- **Lottie:** dibuat sendiri dengan `tools/lottie/build.py` → `products/assets/lottie/*.json` dan `img/lottie/services-journey.json`.
+- **Gambar:**
+  - Logo klien: `img/clients/*.webp` (sudah dipotong dan diseragamkan bobot visualnya; Kian Photomorphosis di posisi pertama).
+  - Portofolio unggulan: `img/work/*-840/1400/1672.webp`.
+  - Produk: `products/assets/*-800/1400/2000.webp`. PNG asli dipertahankan untuk og:image/schema.
+- **Cache (`_headers`):** gambar 7 hari, `js/*` 1 hari. Karena itu wajib ada cache-busting `?v=`.
+
+## Konvensi animasi
+- Elemen hanya disembunyikan saat `<html>` punya `.motion-ready` (index) / `.pm-ready` (produk). Class ini diset script inline, dilewati saat reduced motion, dan dicabut kalau bundle gagal dimuat dalam 3 detik.
+- Wrapper `animate()` menunda `.then()` 2 frame. Pembersihan style inline harus lewat `.then()` wrapper itu.
+- Judul di-split per kata. Setelah kata mendarat, masker dibuat `overflow: visible`.
+- Reduced motion selalu dihormati: animasi jadi frame diam atau langsung tampil. Lightbox dan menu tetap berfungsi.
+- Efek berat (Vanta, footer canvas, Lottie) hanya jalan saat terlihat atau setelah interaksi, supaya skor PageSpeed aman.
+
+## Fitur yang sudah ada (ringkas)
+- **Homepage:**
+  - Hero full-bleed + NET. Di ≥1280×820, hero + strip klien mengisi satu layar. ≥1536px judul 3.85rem; ≥2200px kontainer 1640px.
+  - Marquee logo klien.
+  - Portofolio: 4 kartu bertumpuk (sticky + scale/dim dari scroll) + grid "Proyek lainnya".
+  - Layanan: Lottie di kolom intro yang sticky.
+  - "Proses Kami" di-pin di desktop.
+  - FAQ, footer animasi.
+- **Produk:** hero 3D + NET, badge hero, lightbox screenshot, nav indicator, Lottie di section fitur, footer animasi.
+- **Menu mobile:** keempat halaman satu gaya (baris + chevron, animasi stagger, backdrop redup, CTA tombol).
+- **Font:** fallback Nunito yang ukurannya disamakan (Arial/Roboto) di index & StockFolio, untuk mengurangi CLS.
+- **JSON-LD:** daftar produk di homepage berupa ListItem (position/name/url), **tanpa tipe Product** (Google mewajibkan harga/rating untuk Product). Halaman produk memakai SoftwareApplication.
+
+## Cara tes
+- Playwright (Chromium terpasang) dan Lighthouse 12.6.1 dengan server gzip lokal (express + compression).
+- Hal yang biasa dicek:
+  - error JS
+  - geser horizontal di 320px / iPhone / Pixel / iPad / 1280–2560px
+  - teks terpotong
+  - reduced motion
+  - JSON-LD valid
+- Untuk WebGL di headless pakai `--use-gl=angle --use-angle=swiftshader`.
+
+## Menunggu data dari user
+- **Harga produk**, untuk `offers` di SoftwareApplication. **Jangan pernah mengarang rating atau ulasan.**
+- Deskripsi singkat per proyek portofolio, dan gambar besar untuk 4 proyek kecil (sekarang 700px).
+- Verifikasi jawaban FAQ StockFolio (multi-gudang, stok opname).
+- **Opsional:** gambar hero homepage versi HP yang lebih kecil, untuk LCP live (~2.8s).
