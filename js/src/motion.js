@@ -192,6 +192,20 @@ function init() {
     );
   });
 
+  /* ------------------------------------------------------------------ */
+  /* Portfolio stack: as the next card slides over, the one below shrinks */
+  /* a little and dims (the cards themselves stick with CSS position:sticky) */
+  /* ------------------------------------------------------------------ */
+  const stack = Array.from(document.querySelectorAll("#work [data-stack-card]"));
+  stack.forEach((card, i) => {
+    const next = stack[i + 1];
+    if (!next) return;
+    const inner = card.firstElementChild;
+    const range = { target: next, offset: ["start 95%", "start 30%"] };
+    scroll(animate(card, { transform: ["scale(1)", "scale(0.94)"] }, { ease: "linear" }), range);
+    scroll((p) => inner.style.setProperty("--dim", (p * 0.16).toFixed(3)), range);
+  });
+
   // Singles.
   document.querySelectorAll("[data-reveal]").forEach((el) => {
     if (grouped.has(el) || el.closest("[data-hero]")) return;
