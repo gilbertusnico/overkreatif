@@ -24,7 +24,7 @@
     - `js/src/extras.js`: `heroNet` (Vanta NET, mulai setelah interaksi pertama, 30fps, mask per halaman), `initNotes` (Rough Notation `[data-annotate]`, `data-annotate-sm`, lingkaran → garis bawah di <640px), `initLotties` (`[data-lottie]`)
     - `js/src/vanta-net.js` → `js/vanta-net.min.js` (Vanta + three r134 yang dipangkas, `VertexColors: true`)
     - `js/src/lottie.js` → `js/lottie.min.js` (lottie_light)
-    - `js/src/footer-city.js`: animasi footer "Kota Digital" (canvas, bola AI ikut kursor di desktop), dipasang lewat `[data-city]` di semua footer
+    - `js/src/footer-city.js`: animasi footer "Kota Digital" (canvas, maks 60fps; bola AI jalan sendiri, **tidak** ikut kursor; klik/tap bikin loncat; tinggi bola mengikuti tanah yang dihaluskan), dipasang lewat `[data-city]` di semua footer
 - **Lottie:** dibuat sendiri dengan `tools/lottie/build.py` → `products/assets/lottie/*.json` dan `img/lottie/services-journey.json`.
 - **Gambar:**
   - Logo klien: `img/clients/*.webp` (sudah dipotong dan diseragamkan bobot visualnya; Kian Photomorphosis di posisi pertama).

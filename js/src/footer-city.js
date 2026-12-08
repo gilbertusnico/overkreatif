@@ -3,9 +3,9 @@
  * charts, padlocks, chat bubbles, server racks, AI chips) above the footer, with a small AI orb
  * that floats along. Objects light up in the accent colour as the orb passes; now and then it
  * draws a link to something in the distance, like the net in the hero.
- * Desktop: the orb follows the mouse while it is over the footer. Touch: tap to make it hop.
+ * The orb drifts on its own; a click or tap makes it hop.
  * Markup: <div class="fx-city" data-city data-city-ink="rgba(...)" data-city-accent="#..."></div>
- * Runs only while visible (30 fps); reduced motion draws one still frame.
+ * Runs only while visible (capped at 60 fps); reduced motion draws one still frame.
  */
 
 // deterministic pseudo-random number in [0,1) for an integer seed
@@ -221,7 +221,6 @@ function makeSprite(type, scale, ink, accent, lit, dpr) {
 /* ------------------------------------------------------------------ */
 function city(box) {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const fine = window.matchMedia("(pointer: fine)").matches;
   const ink = box.dataset.cityInk || "rgba(20,20,30,.4)";
   const faint = box.dataset.cityFaint || "rgba(20,20,30,.18)";
   const accent = box.dataset.cityAccent || "#0052ff";
@@ -272,7 +271,7 @@ function city(box) {
 
   const lit = new Map(); // object id -> time it lit up
   const links = []; // {mid id, x, y, t}
-  const state = { scroll: 0, x: 0, tx: 0, cursor: null, hop: -1, dir: 1, blink: 0, nextBlink: 2 };
+  const state = { scroll: 0, x: 0, gy: 0, hop: -1, dir: 1, blink: 0, nextBlink: 2 };
 
   const objNear = (i) => (hash(i * 13 + 5) < (small ? 0.6 : 0.72) ? NEAR[Math.floor(hash(i * 17 + 3) * NEAR.length)] : null);
   const objMid = (i) => (hash(i * 29 + 11) < 0.55 ? NEAR[Math.floor(hash(i * 31 + 7) * NEAR.length)] : null);
@@ -282,7 +281,7 @@ function city(box) {
     const s = sprites[key];
     if (!s) return;
     ctx.globalAlpha = alpha;
-    ctx.drawImage(s.cv, Math.round(x - s.ox), Math.round(y - s.oy), s.w, s.h);
+    ctx.drawImage(s.cv, x - s.ox, Math.round(y - s.oy), s.w, s.h);
     ctx.globalAlpha = 1;
   };
 
@@ -375,7 +374,7 @@ function city(box) {
 
     // links from the orb to distant objects, fading out
     const orbY = (() => {
-      const g = groundAt(state.x + scroll);
+      const g = state.gy;
       const hopP = state.hop >= 0 ? (now - state.hop) / 520 : 2;
       const hopY = hopP < 1 ? Math.sin(Math.PI * hopP) * 24 : 0;
       return g - (small ? 30 : 38) + Math.sin(t * 2.1) * 3.5 - hopY;
@@ -460,36 +459,30 @@ function city(box) {
 
   // movement
   let last = 0;
+  // frame-rate independent easing: same feel at 60 or 120 Hz
+  const ease = (rate, dt) => 1 - Math.exp(-rate * dt);
   const step = (now) => {
     const dt = Math.min(0.1, (now - (last || now)) / 1000);
     last = now;
     state.scroll += dt * (small ? 22 : 30);
-    const idle = W * (small ? 0.32 : 0.28) + Math.sin(now / 6500) * W * 0.06;
-    state.tx = state.cursor != null ? Math.min(W - 24, Math.max(24, state.cursor)) : idle;
-    const vx = (state.tx - state.x) * Math.min(1, dt * 3.2);
-    if (Math.abs(vx) > 0.15) state.dir = vx > 0 ? 1 : -1;
-    else if (state.cursor == null) state.dir = 1;
+    const tx = W * (small ? 0.32 : 0.28) + Math.sin(now / 6500) * W * 0.06;
+    const vx = (tx - state.x) * ease(3.2, dt);
+    state.dir = vx < -0.02 ? -1 : 1;
     state.x += vx;
+    state.gy += (groundAt(state.x + state.scroll) - state.gy) * ease(7, dt);
   };
 
   build();
-  state.x = state.tx = W * (small ? 0.32 : 0.28);
+  state.x = W * (small ? 0.32 : 0.28);
+  state.gy = groundAt(state.x);
 
   if (reduce) {
     draw(performance.now());
-    new ResizeObserver(() => (build(), (state.x = W * 0.3), draw(performance.now()))).observe(box);
+    new ResizeObserver(() => (build(), (state.x = W * 0.3), (state.gy = groundAt(state.x)), draw(performance.now()))).observe(box);
     return;
   }
 
-  // the orb follows the mouse anywhere over the footer (desktop); tap to hop (touch)
-  const footer = box.closest("footer") || box;
-  if (fine) {
-    footer.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
-      state.cursor = e.clientX - box.getBoundingClientRect().left;
-    });
-    footer.addEventListener("pointerleave", () => (state.cursor = null));
-  }
+  // click or tap: the orb hops
   box.addEventListener("pointerdown", () => (state.hop = performance.now()));
 
   let running = false;
@@ -497,9 +490,10 @@ function city(box) {
   let lastDraw = 0;
   const loop = (now) => {
     raf = requestAnimationFrame(loop);
-    step(now);
-    if (now - lastDraw < 32) return; // ~30 fps
+    // cap at 60 fps (120 Hz screens draw every other frame); a little slack for timer jitter
+    if (now - lastDraw < 1000 / 60 - 2) return;
     lastDraw = now;
+    step(now);
     draw(now);
   };
   new IntersectionObserver((entries) => {
