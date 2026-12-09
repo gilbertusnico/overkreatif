@@ -1,0 +1,477 @@
+/* Shared styles for the service pages (layanan/*.html): homepage pieces they reuse
+   (header, mobile menu, motion layer, process, CTA, footer) plus the service-page layout.
+   Loaded after styles.css. The homepage keeps its own inline copy. */
+    .icon {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      flex: none;
+      vertical-align: middle;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Custom curve for the Clarity section */
+    .clarity-curve {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: draw 2s ease-out forwards;
+    }
+
+    @keyframes draw {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .clarity-curve{ animation: none; stroke-dashoffset: 0; }
+    }
+
+    .hover-lift {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+
+    @media (hover:hover){
+      .hover-lift:hover {
+        transform: translateY(-8px) scale(1.02);
+      }
+    }
+
+    .show-desktop {
+      display: block;
+    }
+
+    .show-mobile {
+      display: none;
+    }
+
+    .show-desktop-ipadpro {
+      display: block;
+    }
+
+    .show-tablet-mobile {
+      display: none;
+    }
+
+    .logo {
+      width: 100px
+    }
+
+    @media screen and (max-width: 1024px) {
+
+      /* Sembunyiin desktop, tampilin mobile */
+      .show-desktop {
+        display: none;
+      }
+
+      .show-mobile {
+        display: block;
+      }
+
+      .mobile-menu-active {
+        overflow: hidden;
+      }
+
+
+      /* Scroll-lock works on all viewport sizes (not just mobile) when the menu is open */
+      body.mobile-menu-active {
+        overflow: hidden;
+      }
+
+      .stagger-in>* {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .stagger-in.visible>* {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .stagger-delay-1 {
+        transition-delay: 0.1s;
+      }
+
+      .stagger-delay-2 {
+        transition-delay: 0.2s;
+      }
+
+      .stagger-delay-3 {
+        transition-delay: 0.3s;
+      }
+
+      body {
+        min-height: max(884px, 100dvh);
+      }
+
+      .w-full-mobile {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .flex-col-mobile {
+        flex-direction: column;
+      }
+
+      .gap-stack-lg.flex-col-mobile {
+        gap: 1rem !important;
+      }
+
+      .h-56-mobile {
+        height: 56px
+      }
+
+      .gap-16-mobile {
+        gap: 2rem !important
+      }
+
+      .py-section-gap {
+        padding-top: 6rem !important;
+        padding-bottom: 6rem !important;
+      }
+
+      .bgclarity {
+        background-color: #fff;
+      }
+
+      .bgservices {
+        background-color: rgb(245 243 243 / var(--tw-bg-opacity, 1));
+      }
+
+      .mb-0-mobile {
+        margin-bottom: 0 !important;
+      }
+
+      .bg-surface-container-low.poin-service {
+        background: #fff;
+      }
+
+      .gap-6-mobile {
+        gap: 1.5rem !important;
+      }
+
+      .how-think {
+        gap: 1.5rem;
+        display: flex;
+      }
+
+      .circle-how-think {
+        flex-shrink: 0;
+      }
+
+      .space-y-4> :not([hidden])~ :not([hidden]) {
+        margin-top: 0 !important
+      }
+
+      .pt-24 {
+        padding-bottom: 6rem !important;
+      }
+
+      .mt-section-gap {
+        margin-top: 0 !important;
+      }
+
+      .hide-mobile {
+        display: none !important;
+      }
+
+      .final-cta {
+        padding: 0 !important;
+      }
+
+      .div-cta {
+        border-radius: 0 !important;
+        text-align: center;
+        padding: 3rem 30px !important;
+      }
+
+    }
+
+    @media screen and (max-width: 600px) {
+      .show-desktop-ipadpro {
+        display: none;
+      }
+
+      .show-tablet-mobile {
+        display: block;
+      }
+
+      .m-24-mobile {
+        margin-bottom: 4rem !important;
+      }
+
+      .mb-8-mobile {
+        margin-bottom: 0 !important;
+      }
+    }
+    /* --- Interactive UI styles (lightweight) --- */
+    /* Reveal-on-scroll: only hide elements when JS is confirmed available (html.js-reveal),
+       otherwise content must never be stuck invisible. Reduced motion disables the animation. */
+    html.js-reveal .reveal{ opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    html.js-reveal .reveal.in-view{ opacity: 1; transform: none; }
+
+    /* FAQ content wrapper for animated open/close */
+    .faq-content{ overflow: hidden; transition: height .36s cubic-bezier(.2,.9,.3,1); }
+
+    /* Button micro-interactions (press feedback + lift). Lift only on hover for mouse devices. */
+    .btn-ux{ position:relative; overflow:hidden; transition: transform .18s cubic-bezier(.2,.9,.3,1), box-shadow .18s; }
+    .btn-ux::after{ content:""; position:absolute; inset:0; background: radial-gradient(circle, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.08) 30%, transparent 40%); opacity:0; transform:scale(0.8); transition:opacity .25s, transform .35s; pointer-events:none; }
+    .btn-ux:active::after{ opacity:.95; transform:scale(1.2); transition:opacity .12s, transform .12s; }
+    @media (hover:hover){
+      .btn-ux:hover{ transform: translateY(-4px); box-shadow: 0 10px 28px rgba(2,6,23,0.06); }
+    }
+    .btn-ux:focus-visible{ outline:2px solid #003ec7; outline-offset:3px; }
+
+    /* Card hover micro-interactions: image scale, subtle overlay, lift (mouse devices only) */
+    .card{ --card-ease: cubic-bezier(.2,.9,.3,1); }
+    .card > .bg-surface-container{ position:relative; overflow:hidden; transition: transform .38s var(--card-ease), box-shadow .38s var(--card-ease); }
+    .card > .bg-surface-container::after{ content: ""; position:absolute; inset:0; background: linear-gradient(180deg, rgba(2,6,23,0) 28%, rgba(2,6,23,0.06) 100%); opacity:0; transition: opacity .38s var(--card-ease); pointer-events:none; }
+    .card img{ transition: transform .6s var(--card-ease); display:block; }
+    @media (hover:hover){
+      .card:hover > .bg-surface-container{ transform: translateY(-8px); box-shadow: 0 22px 48px rgba(2,6,23,0.08); will-change: transform; }
+      .card:hover > .bg-surface-container::after{ opacity:1; }
+      .card:hover img{ transform: scale(1.06) translateY(-4px); will-change: transform; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      .card > .bg-surface-container, .card img{ transition: none !important; transform: none !important; }
+    }
+
+    /* Navigation active state (desktop): color cue works even before first scroll */
+    .nav-link{ position:relative; padding-bottom:10px; transition: color .2s ease; }
+    .nav-link.active{ color:#003ec7; font-weight:700; }
+    /* Underline element that slides under active nav item (single underline) */
+    #nav-underline{ position:absolute; /* place nearer the text */ bottom:24px; left:0; height:4px; background:linear-gradient(90deg,#2563eb,#0047d1); border-radius:999px; transform:translateX(0); width:0; transition:transform .28s cubic-bezier(.2,.9,.3,1), width .28s cubic-bezier(.2,.9,.3,1), opacity .18s; opacity:0; z-index:5; pointer-events:none; }
+    /* ensure nav is positioned for absolute underline */
+    header nav{ position:relative; }
+    @media (min-width: 1024px){
+      /* disable per-link pseudo underline — we use a single sliding underline instead */
+      .nav-link::after, .nav-link.active::after { display:none !important; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      #nav-underline{ transition: none; }
+      .js-reveal .reveal{ transition: none; opacity: 1; transform: none; }
+    }
+
+    /* iPad / large tablet header tweaks to avoid overlap */
+    @media (min-width: 768px) and (max-width: 1366px){
+      header .logo{ max-width:120px; }
+      header nav{ padding-left:1rem; padding-right:1rem; }
+      header .hidden.lg\:flex{ gap:1rem !important; }
+      a.bg-primary-container, a.bg-primary{ padding-left:0.75rem; padding-right:0.75rem; }
+    }
+
+    details[open] summary{ color: #0f172a; }
+
+    /* --- Motion layer (js/motion.min.js, built from js/src/motion.js) ---
+       Only hide things while html.motion-ready is set; the inline bootstrap below
+       never sets it under reduced motion and removes it if the script fails. */
+    html.motion-ready [data-reveal]:not([data-revealed]),
+    html.motion-ready [data-split]:not([data-revealed]){ opacity: 0; }
+    .split-mask{ display:inline-block; overflow:hidden; vertical-align:top; padding:.25em .1em .14em; margin:-.25em -.1em -.14em; }
+    .split-word{ display:inline-block; will-change:transform; }
+
+    header.sticky{ transition: box-shadow .35s ease, background-color .35s ease; }
+    header.sticky.is-scrolled{ box-shadow: 0 8px 30px -12px rgba(2,6,23,.12); }
+
+    /* Ambient blobs (hero, process, CTA) */
+    .hero-motion{ position:relative; } /* no isolation: the hero visual multiplies onto the page bg */
+    .hero-blob{ position:absolute; z-index:-1; border-radius:999px; filter:blur(70px); pointer-events:none; will-change:transform; }
+    .hero-blob--a{ width:420px; height:420px; right:-60px; top:-40px; background:radial-gradient(circle, rgba(37,99,235,.18), rgba(37,99,235,0) 70%); }
+    .hero-blob--b{ width:320px; height:320px; left:-120px; bottom:-80px; background:radial-gradient(circle, rgba(0,71,209,.12), rgba(0,71,209,0) 70%); }
+    .system-glow{ position:absolute; z-index:0; border-radius:999px; filter:blur(90px); pointer-events:none; }
+    .system-glow--a{ width:520px; height:520px; left:-160px; top:10%; background:radial-gradient(circle, rgba(37,99,235,.28), transparent 70%); }
+    .system-glow--b{ width:420px; height:420px; right:-120px; bottom:-60px; background:radial-gradient(circle, rgba(96,165,250,.16), transparent 70%); }
+    /* Hero visual: the artwork ships on a near-white (#fdfdfd) canvas. Multiply drops that
+       canvas into whatever sits behind it (page bg + blobs), so the image blends into the hero instead of reading as a white box. */
+    /* Applied to the wrapper, not the <img>: the wrapper carries the parallax transform,
+       which would otherwise isolate the image from the page behind it. */
+    [data-hero-visual]{ mix-blend-mode: multiply; }
+    /* Lift the #fdfdfd canvas to pure white so multiply leaves the page colour untouched. */
+    [data-hero-visual] img{ filter: brightness(1.012); }
+    .cta-orb{ position:absolute; width:16rem; height:16rem; left:-5rem; top:-6rem; border-radius:999px; background:rgba(255,255,255,.08); filter:blur(48px); pointer-events:none; }
+
+    /* Process: lines that draw in on scroll */
+    /* Track + drawn line run from the centre of step 01 to the centre of step 05
+       (5 columns, 3rem gaps, 4rem boxes): right inset = one column width - half a box. */
+    .process-track, .process-line{ position:absolute; top:2rem; left:2rem; right:calc((100% - 12rem) / 5 - 2rem); height:1px; z-index:-1; }
+    .process-track{ background:rgba(255,255,255,.1); }
+    .process-line{ background:linear-gradient(90deg, #60a5fa, #2563eb); transform-origin:left center; }
+    /* Solid box (same tint as before: 20% brand blue over the dark section) so the line passes behind it */
+    .process-step-box{ background:linear-gradient(rgb(0 82 255 / .2), rgb(0 82 255 / .2)), #1b1c1c; transition:border-color .5s ease, box-shadow .5s ease; }
+    .process-step-box > span{ transition:color .5s ease; }
+    .process-step-box.is-active{ border-color:rgb(96 165 250 / .9); box-shadow:0 0 0 4px rgb(37 99 235 / .15), 0 0 28px -4px rgb(37 99 235 / .55); }
+    .process-step-box.is-active > span{ color:#fff; }
+    /* Mobile process timeline: dots centred on the rail, and the rail only runs from the first dot
+       to the last one (a segment per step down to the next dot; steps are 4rem apart, dots 40px). */
+    #system .show-tablet-mobile{ border-left-color:transparent; }
+    #system .show-tablet-mobile > .relative > .absolute.rounded-full{ left:-68px; }
+    #system .show-tablet-mobile > .relative:not(:last-child)::before{ content:""; position:absolute; left:-49px; width:1px;
+      top:20px; bottom:calc(-4rem - 20px); background:rgb(115 118 135 / .3); pointer-events:none; }
+    .timeline-progress{ position:absolute; left:-1px; top:0; bottom:0; width:2px; background:linear-gradient(180deg,#60a5fa,#2563eb); transform-origin:top center; border-radius:2px; }
+    html:not(.motion-ready) .process-line{ display:none; }
+    html:not(.motion-ready) .timeline-progress{ display:none; }
+
+    @media (min-width: 1280px){
+      .services-intro{ position:sticky; top:8rem; align-self:start; }
+    }
+
+    /* Client logos as a slow marquee (built by the motion script; plain wrapped row without it).
+       Items use margin-right instead of gap so the duplicated set is exactly half the track. */
+    .logo-marquee{ display:block !important; overflow:hidden;
+      -webkit-mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+              mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+    .logo-marquee__track{ display:flex; align-items:center; width:max-content; will-change:transform; }
+    .logo-marquee__track > *{ flex:none; margin-right:2.5rem; }
+
+    /* Client logos: each file is trimmed and sized to a similar visual weight (img/clients/*.webp) */
+    .client-logos img{ display:block; opacity:.6; filter:grayscale(1); transition:opacity .3s ease; }
+    .client-logos.logo-marquee .logo-marquee__track > *{ margin-right:3.5rem; }
+    @media (hover:hover){ .client-logos img:hover{ opacity:1; } }
+    @media (max-width:767px){ .client-logos img{ zoom:.8; } .client-logos.logo-marquee .logo-marquee__track > *{ margin-right:2.5rem; } }
+    @media (min-width:1024px){ .client-logos.logo-marquee .logo-marquee__track > *{ margin-right:4.5rem; } }
+
+    /* Hero: the section (background, net, blobs) spans the screen; the content box stays 1440px. */
+    .hero-inner{ position:relative; }
+    /* Big screens (e.g. MacBook Pro 16"): hero + client strip fill the first screen, content centred. */
+    @media (min-width:1280px) and (min-height:820px){
+      .hero-inner{ min-height:calc(100svh - 80px - 250px); display:flex; align-items:center; }
+      .hero-inner > .grid{ width:100%; }
+    }
+    @media (min-width:1536px){
+      [data-hero] h1{ font-size:3.85rem; } /* largest size that keeps the 3-line headline */
+      [data-hero] [data-hero-copy] > p{ font-size:1.25rem; line-height:1.7; max-width:34rem; }
+      [data-hero] .hero-blob--a{ width:560px; height:560px; }
+    }
+    /* Very wide screens (27" 2560px and up): widen every 1440px content box together (header included,
+       so edges stay aligned) and let the headline grow with it. */
+    @media (min-width:2200px){
+      .max-w-\[1440px\]{ max-width:1640px; }
+      [data-hero] h1{ font-size:4.3rem; }
+      [data-hero] [data-hero-copy] > p{ font-size:1.35rem; max-width:38rem; }
+    }
+
+    /* "Proses Kami" pinned while the steps light up one by one (desktop, motion allowed).
+       overflow:clip instead of hidden: hidden would make the section a scroll container and break sticky. */
+    @media (min-width: 1024px) and (min-height: 760px){
+      #system.process-pinned{ height:240vh; overflow:clip; padding-top:0; padding-bottom:0; }
+      #system.process-pinned .process-stage{ position:sticky; top:80px; height:calc(100vh - 80px); display:flex; flex-direction:column; justify-content:center; }
+      #system.process-pinned .process-stage > .mb-24{ margin-bottom:4rem; }
+      #system.process-pinned .process-step{ opacity:.55; transition:opacity .5s ease; }
+      #system.process-pinned .process-step.is-active{ opacity:1; }
+    }
+
+    /* Smooth cross-fade when moving between the homepage and the product pages (browsers without
+       cross-document view transitions just navigate as usual). */
+    @media (prefers-reduced-motion: no-preference){ @view-transition { navigation: auto; } }
+    @media (max-width: 1024px){
+      .hero-blob--a{ width:260px; height:260px; }
+    }
+    
+      @font-face{font-family:"Nunito Fallback";src:local("Arial"),local("ArialMT");font-weight:100 649;size-adjust:100.4%;ascent-override:100.7%;descent-override:35.2%;line-gap-override:0%}
+      @font-face{font-family:"Nunito Fallback";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:650 1000;size-adjust:101.5%;ascent-override:99.6%;descent-override:34.8%;line-gap-override:0%}
+      @font-face{font-family:"Nunito Fallback R";src:local("Roboto"),local("Roboto-Regular");font-weight:100 649;size-adjust:101.4%;ascent-override:99.7%;descent-override:34.8%;line-gap-override:0%}
+      @font-face{font-family:"Nunito Fallback R";src:local("Roboto Bold"),local("Roboto-Bold");font-weight:650 1000;size-adjust:107.5%;ascent-override:94%;descent-override:32.8%;line-gap-override:0%}
+      .font-\[\'Nunito\'\],.font-body-md,.font-display-lg,.font-headline-md,.font-headline-sm,.font-label-caps{font-family:Nunito,"Nunito Fallback","Nunito Fallback R",ui-sans-serif,system-ui,sans-serif}
+    
+      .mnav{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:#f9f9f9;
+        padding:0 24px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;
+        opacity:0;transform:translateY(-10px);transition:opacity .18s ease,transform .2s ease}
+      .mnav[hidden]{display:none}
+      .mnav.is-open{opacity:1;transform:none;transition:opacity .28s cubic-bezier(.22,1,.36,1),transform .36s cubic-bezier(.22,1,.36,1)}
+      .mnav__top{display:flex;align-items:center;justify-content:space-between;min-height:81px}
+      .mnav__logo img{display:block}
+      .mnav__close{display:grid;place-items:center;width:44px;height:44px;border-radius:999px;border:1px solid rgba(17,17,17,.1);background:#fff;color:#1b1c1c}
+      .mnav__close .icon{font-size:22px}
+      .mnav.is-open .mnav__close{animation:mnav-spin .35s cubic-bezier(.22,1,.36,1)}
+      @keyframes mnav-spin{from{transform:rotate(-90deg) scale(.7);opacity:0}}
+      .mnav__list{display:flex;flex-direction:column;margin-top:8px;border-top:1px solid rgba(17,17,17,.08)}
+      .mnav__link{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 2px;
+        font-family:Nunito,"Nunito Fallback","Nunito Fallback R",ui-sans-serif,system-ui,sans-serif;font-size:1.125rem;font-weight:700;color:#1b1c1c;
+        border-bottom:1px solid rgba(17,17,17,.08);-webkit-tap-highlight-color:transparent}
+      .mnav__arrow{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.3;transition:transform .2s ease,opacity .2s ease}
+      .mnav__link:active{color:#0052ff}
+      .mnav__link:active .mnav__arrow{opacity:1;transform:translateX(3px)}
+      .mnav__foot{margin-top:auto;padding-top:28px}
+      .mnav__cta{display:block;text-align:center;padding:15px 20px;border-radius:999px;background:#0052ff;color:#fff;font-weight:800;font-size:1rem}
+      .mnav__meta{display:flex;justify-content:center;gap:10px;margin-top:14px;font-size:.875rem;color:#5f5e5e}
+      .mnav__meta a{padding:4px 0}
+      /* entrance: rows rise in one after another; exit: everything fades together */
+      .mnav__link,.mnav__foot{opacity:0;transform:translateY(10px);transition:opacity .15s ease,transform .15s ease}
+      .mnav.is-open .mnav__link,.mnav.is-open .mnav__foot{opacity:1;transform:none;
+        transition:opacity .35s cubic-bezier(.22,1,.36,1) calc(70ms + var(--i,0) * 35ms),transform .45s cubic-bezier(.22,1,.36,1) calc(70ms + var(--i,0) * 35ms)}
+      @media (prefers-reduced-motion: reduce){
+        .mnav,.mnav *{transition:none !important;animation:none !important;transform:none !important}
+      }
+    
+      .fx-city{position:relative;height:150px;margin-bottom:1.25rem;
+        -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+                mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+      .fx-city canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+      @media (max-width:639px){.fx-city{height:100px;margin-bottom:1rem}}
+      /* the strip sits right under the section above: no extra footer padding on top of it */
+      footer:has(> .fx-city){padding-top:.75rem !important}
+    
+@media (pointer:coarse){footer a:not([class*="flex"]){display:inline-block;padding-block:5px;margin-block:-5px}}
+    /* --- Service page (layanan/*.html) --- */
+    /* Hero: breadcrumb sits above the grid (the homepage hero centres a single row instead) */
+    .svc-hero .hero-inner{min-height:0 !important;display:block !important}
+    .crumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;padding:0;list-style:none;font-size:.875rem;color:#5f5e5e}
+    .crumbs li+li::before{content:"/";margin-right:6px;color:#b4b2b2}
+    .crumbs a{color:#5f5e5e;transition:color .2s ease}
+    .crumbs a:hover{color:#0052ff}
+    .crumbs [aria-current]{color:#1b1c1c;font-weight:700}
+    /* Hero visual: two project shots, one tucked behind the other */
+    .svc-hero-visual{position:relative;aspect-ratio:16/12;max-width:640px;margin-inline:auto;width:100%}
+    .svc-shot{position:absolute;width:82%;height:auto;border-radius:20px;border:1px solid rgba(17,17,17,.06);
+      box-shadow:0 30px 60px -30px rgba(2,6,23,.35),0 2px 6px rgba(2,6,23,.05)}
+    .svc-shot--back{right:0;top:0;transform:rotate(3deg);opacity:.95}
+    .svc-shot--front{left:0;bottom:0;transform:rotate(-2deg)}
+    .svc-hero-visual{mix-blend-mode:normal}
+    @media (hover:hover){
+      .svc-shot{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+      .svc-hero-visual:hover .svc-shot--back{transform:rotate(4.5deg) translate(10px,-6px)}
+      .svc-hero-visual:hover .svc-shot--front{transform:rotate(-3deg) translate(-8px,6px)}
+    }
+    /* What you get: icon + text list in a responsive grid */
+    .svc-checks{display:grid;grid-template-columns:1fr;gap:2rem 3rem;margin:0;padding:0;list-style:none}
+    @media (min-width:768px){.svc-checks{grid-template-columns:repeat(2,1fr)}}
+    @media (min-width:1280px){.svc-checks{gap:2.5rem 5rem;max-width:1100px}}
+    .svc-checks li{display:flex;gap:1.25rem;align-items:flex-start}
+    .svc-check{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:rgba(0,82,255,.08);color:#0052ff;font-size:22px}
+    .svc-checks h3{margin:0 0 .4rem;font-size:1.25rem;font-weight:800;line-height:1.25;color:#1b1c1c}
+    .svc-checks p{margin:0;color:#434656;line-height:1.6}
+    #proses ol,#proses li{list-style:none}
+    #proses ol{margin:0}
+    /* Own products row under the projects */
+    .svc-products{margin-top:3.5rem;padding-top:2rem;border-top:1px solid rgba(17,17,17,.08)}
+    .svc-products__label{margin:0 0 1rem;font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#5f5e5e}
+    .svc-products__row{display:grid;grid-template-columns:1fr;gap:12px}
+    @media (min-width:768px){.svc-products__row{grid-template-columns:repeat(3,1fr)}}
+    .svc-products__row a{position:relative;display:flex;flex-direction:column;gap:2px;padding:18px 52px 18px 20px;border-radius:18px;
+      background:#f5f3f3;transition:background .25s ease,transform .25s ease}
+    .svc-products__row strong{font-size:1.0625rem;font-weight:800;color:#1b1c1c}
+    .svc-products__row span{font-size:.9rem;color:#5f5e5e}
+    .svc-products__row .icon{position:absolute;right:20px;top:50%;margin-top:-9px;font-size:18px;color:#0052ff;transition:transform .25s ease}
+    @media (hover:hover){
+      .svc-products__row a:hover{background:#eceaea}
+      .svc-products__row a:hover .icon{transform:translateX(4px)}
+    }
+    /* Related services */
+    .svc-related__row{display:flex;flex-wrap:wrap;gap:10px}
+    .svc-related__row a{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid rgba(17,17,17,.12);
+      font-weight:700;color:#1b1c1c;transition:background .25s ease,color .25s ease,border-color .25s ease}
+    .svc-related__row .icon{font-size:18px;color:#0052ff;transition:color .25s ease}
+    @media (hover:hover){
+      .svc-related__row a:hover{background:#0052ff;border-color:#0052ff;color:#fff}
+      .svc-related__row a:hover .icon{color:#fff}
+    }
+    @media (max-width:1024px){ .svc-related{padding-bottom:4rem} }
+    @media (prefers-reduced-motion: reduce){
+      .svc-shot,.svc-products__row a,.svc-products__row .icon{transition:none !important}
+    }
+    

@@ -4,7 +4,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://overkreatif.com/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://overkreatif.com/products/stockfolio.html</loc>
@@ -17,5 +17,9 @@
   <url>
     <loc>https://overkreatif.com/products/rentfolio.html</loc>
     <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://overkreatif.com/layanan/pembuatan-website.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
 </urlset>
