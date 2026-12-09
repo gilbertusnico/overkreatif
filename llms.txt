@@ -13,11 +13,12 @@ The website is written in Indonesian (Bahasa Indonesia). Services can be taken o
 - [BillFolio](https://overkreatif.com/products/billfolio.html): Web-based invoicing and cash flow software with AI-assisted invoice drafting, client management, payment links, and payment tracking.
 - [RentFolio](https://overkreatif.com/products/rentfolio.html): Rental catalog and availability management for bridal studios and clothing rental businesses, with date and size availability and WhatsApp inquiries.
 - [Website development service](https://overkreatif.com/layanan/pembuatan-website.html): Website development in Jakarta: company profiles, landing pages, portals and content sites, and custom web systems; process, sample projects, and FAQ.
+- [Brand identity service](https://overkreatif.com/layanan/identitas-merek.html): Brand identity design in Jakarta: new brands, rebranding, sub-brands, and brand guidelines; deliverables, process, sample projects, and FAQ.
 
 ## Agency services
 
-- Brand identity
-- Website and web system development ([details](https://overkreatif.com/layanan/pembuatan-website.html)): company profiles, landing pages, portals and content sites, and custom web systems; responsive, fast, and set up for search from the start. Process: consultation, structure, design, development and testing, launch. Maintenance packages are available after launch; domain and hosting packages can be discussed per project. Pricing and timeline depend on scope and are quoted after a free consultation.
+- Brand identity design ([details](https://overkreatif.com/layanan/identitas-merek.html)): new brands from scratch, rebranding, sub-brands and product brands, and brand guidelines for existing brands. Deliverables: primary logo and variations (horizontal, icon, black and white), color palette and typography, brand guideline, and brand applications (business cards, letterheads, social media templates). Process: research and brief, concept, design exploration, revision and finalization, handover. The number of revisions is agreed at the start; files are delivered in the formats needed (for example AI, SVG, PDF, PNG); full copyright of the logo transfers to the client after full payment. Pricing and timeline depend on scope and are quoted after a free consultation.
+- Website and web system development ([details](https://overkreatif.com/layanan/pembuatan-website.html)): company profiles, landing pages, portals and content sites, and custom web systems; responsive, fast, and built SEO- and GEO-friendly (easy for search engines and AI assistants to read); no specific ranking is promised. Process: consultation, structure, design, development and testing, launch. Maintenance packages are available after launch; domain and hosting packages can be discussed per project. Pricing and timeline depend on scope and are quoted after a free consultation.
 - Mobile app development
 - Digital marketing
 - Cybersecurity testing
