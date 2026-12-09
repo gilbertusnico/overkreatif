@@ -11,11 +11,12 @@
 
 ## Struktur & build
 - **`index.html`:** Tailwind v4 prebuilt → `styles.css` (`npm run build:css`). Banyak `<style>` inline di `<head>`.
+- **Halaman layanan (`layanan/*.html`):** pakai `styles.css` homepage (Tailwind v4; `tailwind.config.cjs` content mencakup `layanan/*.html`) + **`css/layanan.css`** (salinan gaya homepage yang dipakai: header, menu mobile, motion, proses, CTA, footer, plus layout halaman layanan). Homepage tetap pakai `<style>` inline-nya sendiri. Bundle JS: `../js/motion.min.js`. Sudah ada: `pembuatan-website.html` (hero + breadcrumb, jenis website, yang kamu dapat, alur, contoh proyek SJM/Kordate + link produk, FAQ, layanan terkait, CTA; JSON-LD WebPage/Service/BreadcrumbList/FAQPage). Halaman baru: salin struktur ini, tambahkan ke `sitemap.xml`, `llms.txt`, daftar `pages` di `tools/stamp-assets.js`, link "Selengkapnya" di kartu layanan homepage, dan link di kolom Layanan footer.
 - **`products/stockfolio.html`:** CSS hasil build Lovable (`products/style.css`), **jangan di-build ulang**.
 - **`products/billfolio.html`, `products/rentfolio.html`:** Tailwind v3 → `products/billfolio.css` & `rentfolio.css` (`npm run build:products-css`). Link CSS harus tetap **sebelum** `<style>` halaman.
 - **JS** (esbuild, `npm run build:motion`):
-  - Setelah build, `tools/stamp-assets.js` otomatis menambah `?v=<hash semua JS>` ke `<script>`/`modulepreload` di keempat HTML.
-  - **Selalu commit keempat HTML setelah build**, karena hash-nya berubah di semua halaman.
+  - Setelah build, `tools/stamp-assets.js` otomatis menambah `?v=<hash semua JS>` ke `<script>`/`modulepreload` di semua halaman (daftar `pages` di skrip itu).
+  - **Selalu commit semua HTML itu setelah build**, karena hash-nya berubah di semua halaman.
   - File JS:
     - `js/src/motion.js` → `js/motion.min.js` (homepage)
     - `js/src/products-motion.js` → `js/products-motion.min.js` (3 halaman produk)
