@@ -17,7 +17,7 @@ The website is written in Indonesian (Bahasa Indonesia). Services can be taken o
 ## Agency services
 
 - Brand identity
-- Website and web system development ([details](https://overkreatif.com/layanan/pembuatan-website.html)): company profiles, landing pages, portals and content sites, and custom web systems; responsive, fast, and set up for search from the start. Process: consultation, structure, design, development and testing, launch. Maintenance packages are available after launch; domain and hosting packages can be discussed per project. Pricing and timeline depend on scope and are quoted after a free consultation.
+- Website and web system development ([details](https://overkreatif.com/layanan/pembuatan-website.html)): company profiles, landing pages, portals and content sites, and custom web systems; responsive, fast, and built SEO- and GEO-friendly (easy for search engines and AI assistants to read); no specific ranking is promised. Process: consultation, structure, design, development and testing, launch. Maintenance packages are available after launch; domain and hosting packages can be discussed per project. Pricing and timeline depend on scope and are quoted after a free consultation.
 - Mobile app development
 - Digital marketing
 - Cybersecurity testing
