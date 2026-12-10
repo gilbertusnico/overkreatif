@@ -1,0 +1,12 @@
+// Cloudflare Worker that serves this static site (Workers Builds deploys `main` with `npx wrangler deploy`).
+// Committing this file stops wrangler from auto-generating a config on every build.
+{
+  "name": "overkreatif",
+  "compatibility_date": "2026-12-08",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": ".",
+    // Serve 404.html (with a 404 status) for any path that has no file.
+    "not_found_handling": "404-page"
+  }
+}

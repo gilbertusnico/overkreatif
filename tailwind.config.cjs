@@ -1,5 +1,5 @@
 module.exports = {
-  content: ["./index.html", "./layanan/*.html"],
+  content: ["./index.html", "./layanan/*.html", "./404.html"],
   darkMode: "class",
   theme: {
     extend: {
