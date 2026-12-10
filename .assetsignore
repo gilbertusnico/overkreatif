@@ -1,0 +1,16 @@
+# Files in the repo that Cloudflare must not serve (source, build tooling, notes).
+# Same syntax as .gitignore.
+.assetsignore
+.gitignore
+.vscode
+.git
+node_modules
+CLAUDE.md
+package.json
+package-lock.json
+tailwind.config.cjs
+tailwind.input.css
+tools/
+js/src/
+products/tailwind.config.cjs
+products/tailwind.input.css
