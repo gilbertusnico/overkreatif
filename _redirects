@@ -1,6 +1,0 @@
-# Netlify redirects (https://docs.netlify.com/routing/redirects/).
-# The site lives at https://overkreatif.com: send the old Netlify subdomain and www there permanently.
-https://overkreatif.netlify.app/*  https://overkreatif.com/:splat  301!
-http://overkreatif.netlify.app/*   https://overkreatif.com/:splat  301!
-https://www.overkreatif.com/*      https://overkreatif.com/:splat  301!
-http://www.overkreatif.com/*       https://overkreatif.com/:splat  301!

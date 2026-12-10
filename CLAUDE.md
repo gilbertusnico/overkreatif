@@ -1,8 +1,9 @@
 # Overkreatif website: catatan untuk Claude
 
 ## Proyek & alur kerja
-- **Situs statis.** Live di **https://overkreatif.com** (Netlify, tanpa www).
-- **Redirect (`_redirects`):** `overkreatif.netlify.app` dan `www.overkreatif.com` dialihkan 301 ke domain utama.
+- **Situs statis.** Live di **https://overkreatif.com** (tanpa www), hosting **Cloudflare Pages** (auto-deploy dari `main`). Pindah dari Netlify Des 2026 karena kredit build Netlify habis.
+- **URL tanpa `.html`:** Cloudflare Pages mengalihkan `/x.html` → `/x`, jadi canonical, og:url, JSON-LD, sitemap, llms.txt, dan link internal semuanya pakai URL tanpa `.html` (misalnya `layanan/pembuatan-website`, `../`). Halaman baru juga begitu. Pengecualian: `google2c7c9d99afbae58d.html` (verifikasi Search Console).
+- **Redirect:** `www.overkreatif.com` → domain utama lewat Redirect Rule di dashboard Cloudflare (bukan file). `overkreatif.netlify.app` → domain utama dilayani deploy terakhir di Netlify (site Netlify jangan dihapus, build-nya dimatikan). Tidak ada `_redirects` lagi.
 - **Alur:** reset branch kerja ke `origin/main` → commit → push → PR → merge. User biasanya minta "bikin PR terus merge".
 - **GitHub:** PR dan merge lewat `gh api` REST, misalnya `gh api repos/gilbertusnico/overkreatif/pulls -f title=... -f head=... -f base=main` lalu `gh api -X PUT .../pulls/N/merge -f merge_method=merge`.
 - **Environment cloud "overkreatif":** boleh akses `overkreatif.com`, `www.overkreatif.com`, dan `overkreatif.netlify.app`, jadi Lighthouse bisa dijalankan ke situs live. Host lain (googletagmanager, pagespeed.web.dev) diblokir, dan API PageSpeed sering kena kuota 429.
@@ -31,7 +32,7 @@
   - Logo klien: `img/clients/*.webp` (sudah dipotong dan diseragamkan bobot visualnya; Kian Photomorphosis di posisi pertama).
   - Portofolio unggulan: `img/work/*-840/1400/1672.webp`.
   - Produk: `products/assets/*-800/1400/2000.webp`. PNG asli dipertahankan untuk og:image/schema.
-- **Cache (`_headers`):** gambar 7 hari, `js/*` 1 hari. Karena itu wajib ada cache-busting `?v=`.
+- **Cache (`_headers`, format sama di Cloudflare Pages):** gambar 7 hari, `js/*` 1 hari. Karena itu wajib ada cache-busting `?v=`.
 
 ## Konvensi animasi
 - Elemen hanya disembunyikan saat `<html>` punya `.motion-ready` (index) / `.pm-ready` (produk). Class ini diset script inline, dilewati saat reduced motion, dan dicabut kalau bundle gagal dimuat dalam 3 detik.
