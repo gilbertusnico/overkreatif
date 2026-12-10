@@ -14,3 +14,5 @@ tools/
 js/src/
 products/tailwind.config.cjs
 products/tailwind.input.css
+wrangler.jsonc
+.wrangler
