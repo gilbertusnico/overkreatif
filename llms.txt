@@ -1,13 +1,13 @@
 # Overkreatif
 
-> Overkreatif is an independent digital agency and technology partner based in Jakarta, Indonesia. It helps businesses build brands and digital products through brand identity, web and mobile development, digital marketing, cybersecurity testing, AI integration, and visual content services. It also builds its own web-based business software: StockFolio, BillFolio, and RentFolio.
+> Overkreatif is an independent digital agency and technology partner based in Jakarta, Indonesia. It helps businesses build brands and digital products through brand identity, web and mobile development, digital marketing, cybersecurity testing, and visual content services. It also builds its own web-based business software: StockFolio, BillFolio, and RentFolio.
 
 The website is written in Indonesian (Bahasa Indonesia). Services can be taken one by one or combined into a single project, and a first consultation is free.
 
 ## Main pages
 
 - [Homepage](https://overkreatif.com/): Agency overview, services, selected work, digital products, and frequently asked questions.
-- [Services](https://overkreatif.com/#services): The seven agency services.
+- [Services](https://overkreatif.com/#services): The six agency services.
 - [Selected work](https://overkreatif.com/#work): Portfolio of branding, website, and app projects.
 - [StockFolio](https://overkreatif.com/products/stockfolio): Web-based inventory system for products, stock, warehouses, item movements, stocktaking, and reports.
 - [BillFolio](https://overkreatif.com/products/billfolio): Web-based invoicing and cash flow software with AI-assisted invoice drafting, client management, payment links, and payment tracking.
@@ -16,6 +16,7 @@ The website is written in Indonesian (Bahasa Indonesia). Services can be taken o
 - [Brand identity service](https://overkreatif.com/layanan/identitas-merek): Brand identity design in Jakarta: new brands, rebranding, sub-brands, and brand guidelines; deliverables, process, sample projects, and FAQ.
 - [Mobile app development service](https://overkreatif.com/layanan/pembuatan-aplikasi-mobile): Android and iOS app development in Jakarta (Flutter recommended, native available), including mobile games; process, sample designs, and FAQ.
 - [Digital marketing service](https://overkreatif.com/layanan/digital-marketing): Digital marketing in Jakarta: paid ads on Meta, Google, and TikTok, social media management, feed and Reels content, and SEO and blog content; process, metrics reported, and FAQ.
+- [Photography and videography service](https://overkreatif.com/layanan/fotografi-videografi): Wedding and event photo and video in Jakarta, plus product photography; deliverables, process, preparation checklist, and FAQ.
 
 ## Agency services
 
@@ -24,8 +25,7 @@ The website is written in Indonesian (Bahasa Indonesia). Services can be taken o
 - Mobile app development ([details](https://overkreatif.com/layanan/pembuatan-aplikasi-mobile)): Android and iOS apps for customers (ordering, membership, customer service), internal business apps (attendance, field reports, stock), mobile games built on request, and UI/UX design only for teams that already have developers. Flutter is recommended so one codebase runs on Android and iOS; native development is also available. Deliverables: UI/UX design and prototype, development, backend and admin panel when agreed, and help through release on Google Play and the App Store. Process: discussion and brief, UI/UX design, development, testing, release. Maintenance and warranty after release are discussed per project. Pricing and timeline depend on scope and are quoted after a free consultation. Overkreatif's own products (StockFolio, BillFolio, RentFolio) are web-based and have no mobile apps yet.
 - Digital marketing ([details](https://overkreatif.com/layanan/digital-marketing)): paid ads on Meta (Facebook and Instagram), Google, and TikTok; social media management (content plan, posting schedule, replying to comments); SEO and blog content; and feed and Reels content production. Influencer/KOL, email, and WhatsApp marketing are not offered. The ad budget is paid by the client directly to the ad platform, separate from the service fee; ad and social media accounts stay in the client's name. No specific results are guaranteed: targets and KPIs are agreed at the start, and results (reach, engagement, clicks and visits, conversions and cost per result) are reported in regular files, weekly or monthly as agreed. Engagements can be per campaign. Process: discussion and audit, strategy, content production, launch and optimization, reporting and evaluation. Pricing depends on channels, content volume, and duration, and is quoted after a free consultation.
 - Cybersecurity testing
-- AI solutions and integration
-- Photography and videography
+- Photography and videography ([details](https://overkreatif.com/layanan/fotografi-videografi)): photo and video coverage for weddings and events (seminars, launches, gatherings, celebrations), plus product photography for catalogs, online stores, and social media. Company profile, food, and advertising shoots are not offered at the moment. The team usually works at the client's location. Deliverables: final photos and videos plus the original files and footage. The client may use the results freely, including commercially, and Overkreatif may show some of them in its portfolio. Revisions and turnaround time are agreed at the start. Process: discussion and brief, preparation (key moments and team roles from the rundown), the event day, selection and processing, handover. Pricing depends on the event, coverage duration, and team size, and is quoted after a free consultation.
 
 ## Products
 
@@ -59,9 +59,9 @@ Digital catalog and rental scheduling for bridal studios, wedding attire, event 
 
 ## Frequently asked questions
 
-- What is Overkreatif? A digital agency in Jakarta that builds websites, mobile apps, and digital marketing, plus cybersecurity testing and AI integration, and also produces photo and video content for branding and promotion.
+- What is Overkreatif? A digital agency in Jakarta that builds websites, mobile apps, and digital marketing, plus cybersecurity testing, and also produces photo and video for weddings, events, and products.
 - How do I start a project? Use the "Hubungi Kami" (Contact us) button or email Overkreatif and describe what you need; Overkreatif schedules a free consultation to discuss the project.
-- Why would a business need AI and a security audit? AI can take over repetitive work so the team has more time for important tasks; a security audit protects business and customer data from breaches and leaks.
+- Why would a business need a security audit? A security audit protects business and customer data from breaches and leaks; gaps found early can be closed before others exploit them.
 
 ## Contact and location
 
