@@ -308,9 +308,11 @@
     .process-step-box.is-active > span{ color:#fff; }
     /* Mobile process timeline: dots centred on the rail, and the rail only runs from the first dot
        to the last one (a segment per step down to the next dot; steps are 4rem apart, dots 40px). */
-    #system .show-tablet-mobile{ border-left-color:transparent; }
-    #system .show-tablet-mobile > .relative > .absolute.rounded-full{ left:-68px; }
-    #system .show-tablet-mobile > .relative:not(:last-child)::before{ content:""; position:absolute; left:-49px; width:1px;
+    #system .show-tablet-mobile, #proses .show-tablet-mobile{ border-left-color:transparent; }
+    #system .show-tablet-mobile > .relative > .absolute.rounded-full,
+    #proses .show-tablet-mobile > .relative > .absolute.rounded-full{ left:-68px; }
+    #system .show-tablet-mobile > .relative:not(:last-child)::before,
+    #proses .show-tablet-mobile > .relative:not(:last-child)::before{ content:""; position:absolute; left:-49px; width:1px;
       top:20px; bottom:calc(-4rem - 20px); background:rgb(115 118 135 / .3); pointer-events:none; }
     .timeline-progress{ position:absolute; left:-1px; top:0; bottom:0; width:2px; background:linear-gradient(180deg,#60a5fa,#2563eb); transform-origin:top center; border-radius:2px; }
     html:not(.motion-ready) .process-line{ display:none; }
@@ -475,3 +477,42 @@
       .svc-shot,.svc-products__row a,.svc-products__row .icon{transition:none !important}
     }
     
+    /* Digital marketing hero: illustrated campaign report + content feed (no project shots yet) */
+    .dm-visual{container-type:inline-size}
+    .dm-card{background:#fff;aspect-ratio:16/9.6;overflow:hidden;color:#1b1c1c;line-height:1.2}
+    .dm-report{display:flex;flex-direction:column;gap:2.6cqw;padding:4.6cqw 5cqw}
+    .dm-head{display:flex;align-items:center;justify-content:space-between;gap:2cqw}
+    .dm-title{font-size:3cqw;font-weight:800}
+    .dm-chip{font-size:1.9cqw;font-weight:800;color:#0052ff;background:rgba(0,82,255,.08);padding:.7cqw 1.8cqw;border-radius:999px}
+    .dm-tabs{display:flex;gap:1.2cqw}
+    .dm-tabs span{font-size:1.8cqw;font-weight:700;color:#5f5e5e;background:#f5f3f3;padding:.8cqw 1.7cqw;border-radius:999px}
+    .dm-tabs span:first-child{background:#0052ff;color:#fff}
+    .dm-chart{display:block;width:100%;flex:1;min-height:0}
+    .dm-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw}
+    .dm-kpis span{display:block;font-size:1.8cqw;font-weight:700;color:#5f5e5e;margin-bottom:1cqw}
+    .dm-kpis i{display:block;height:1.2cqw;border-radius:999px;background:#eceaea;overflow:hidden}
+    .dm-kpis i::after{content:"";display:block;height:100%;width:var(--w);border-radius:inherit;background:#0052ff;transform-origin:left;animation:dmBar 1.4s .7s cubic-bezier(.22,1,.36,1) both}
+    .dm-line{stroke-dasharray:1;stroke-dashoffset:1;animation:dmDraw 1.8s .4s cubic-bezier(.65,0,.35,1) forwards}
+    .dm-area{animation:dmFade 1s 1.3s both}
+    .dm-feed{display:flex;flex-direction:column;gap:2.6cqw;padding:4cqw 4.6cqw}
+    .dm-profile{display:flex;align-items:center;gap:2cqw}
+    .dm-avatar{flex:none;width:6.4cqw;height:6.4cqw;border-radius:999px;background:linear-gradient(135deg,#0052ff,#7ea2ff)}
+    .dm-bars{flex:1;display:flex;flex-direction:column;gap:1cqw}
+    .dm-bars i{display:block;height:1.3cqw;border-radius:999px;background:#eceaea}
+    .dm-bars i:first-child{width:46%;background:#c9c7c7}
+    .dm-bars i:last-child{width:30%}
+    .dm-follow{font-size:1.8cqw;font-weight:800;color:#fff;background:#0052ff;padding:.8cqw 2.2cqw;border-radius:999px}
+    .dm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw;flex:1;min-height:0}
+    .dm-grid span{position:relative;border-radius:1.6cqw;background:#dfe7ff}
+    .dm-grid span:nth-child(2){background:#0052ff}
+    .dm-grid span:nth-child(3){background:#eef2ff}
+    .dm-grid span:nth-child(4){background:#1b1c1c}
+    .dm-grid span:nth-child(5){background:#b9caff}
+    .dm-grid span:nth-child(6){background:#7ea2ff}
+    .dm-grid svg{position:absolute;left:50%;top:50%;width:5cqw;height:5cqw;margin:-2.5cqw 0 0 -2.5cqw;fill:#fff}
+    @keyframes dmDraw{to{stroke-dashoffset:0}}
+    @keyframes dmBar{from{transform:scaleX(0)}}
+    @keyframes dmFade{from{opacity:0}}
+    @media (prefers-reduced-motion: reduce){
+      .dm-line,.dm-area,.dm-kpis i::after{animation:none;stroke-dashoffset:0}
+    }
