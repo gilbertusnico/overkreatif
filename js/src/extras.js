@@ -171,7 +171,7 @@ function underPad(el) {
   const cs = getComputedStyle(el);
   const fs = parseFloat(cs.fontSize);
   const lh = parseFloat(cs.lineHeight);
-  return lh && lh / fs < 1.25 ? -Math.round(fs * 0.08) : 3;
+  return lh && lh / fs < 1.25 ? -Math.round(fs * 0.18) : 3;
 }
 
 export function initNotes(defaults = {}) {
