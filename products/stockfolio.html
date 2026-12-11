@@ -408,6 +408,36 @@
     </style>
     <!-- Footer links: bigger touch area on touch screens, same layout (padding cancelled by margin) -->
     <style>@media (pointer:coarse){footer a:not([class*="flex"]){display:inline-block;padding-block:5px;margin-block:-5px}}</style>
+    <style>
+      /* Other Overkreatif products: cards before the final CTA + a row in the footer */
+      .xp{--xp-accent:#2449f5;--xp-ink:#111;--xp-card:#fff;--xp-line:rgba(17,17,17,.09);--xp-r:16px;background:transparent;padding:4rem 0}
+      @media (min-width:640px){.xp{padding:5rem 0}}
+      .xp__in{width:min(1240px, 100% - 2rem);margin-inline:auto}
+      .xp__label{margin:0;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--xp-accent)}
+      .xp__title{margin:.6rem 0 1.75rem;font-family:inherit;font-size:clamp(1.75rem,3.2vw,2.5rem);font-weight:900;letter-spacing:-.04em;line-height:1.15;color:var(--xp-ink)}
+      .xp__grid{display:grid;gap:1rem}
+      @media (min-width:768px){.xp__grid{grid-template-columns:repeat(2,1fr);gap:1.25rem}}
+      .xp__card{position:relative;display:flex;align-items:center;gap:1rem;padding:.875rem 3.25rem .875rem .875rem;border-radius:var(--xp-r);background:var(--xp-card);border:1px solid var(--xp-line);color:var(--xp-ink);text-decoration:none;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+      .xp__thumb{flex:none;width:112px;aspect-ratio:16/10;border-radius:calc(var(--xp-r) - 6px);overflow:hidden;background:var(--xp-line)}
+      .xp__thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+      .xp__card strong{display:block;font-size:1.125rem;font-weight:800;line-height:1.25}
+      .xp__card span.xp__sub{display:block;margin-top:2px;font-size:.9375rem;line-height:1.4;color:var(--xp-ink);opacity:.68}
+      .xp__card svg{position:absolute;right:1.25rem;top:50%;width:20px;height:20px;margin-top:-10px;fill:none;stroke:var(--xp-accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
+      @media (max-width:380px){.xp__thumb{width:88px}}
+      @media (hover:hover){
+        .xp__card:hover{transform:translateY(-2px);border-color:var(--xp-accent);box-shadow:0 18px 40px -28px rgba(0,0,0,.35)}
+        .xp__card:hover svg{transform:translateX(4px)}
+      }
+      .xp-foot{width:min(1240px, 100% - 2rem);margin:1.75rem auto 0;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1.5rem;font-size:13px;font-weight:700;color:rgba(255,255,255,.6)}
+      .xp-foot{justify-content:flex-start}
+      @media (max-width:639px){.xp-foot__label{flex-basis:100%}}
+      .xp-foot__label{font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:11px;opacity:.75}
+      .xp-foot a{color:inherit;text-decoration:none;transition:color .2s ease}
+      .xp-foot a:hover{color:#fff}
+      .xp-foot a[aria-current]{color:#fff}
+      @media (pointer:coarse){.xp-foot a{display:inline-block;padding-block:5px;margin-block:-5px}}
+      @media (prefers-reduced-motion:reduce){.xp__card,.xp__card svg{transition:none}.xp__card:hover{transform:none}.xp__card:hover svg{transform:none}}
+    </style>
 </head>
 
   <body>
@@ -699,6 +729,18 @@
             </div>
           </div>
         </section>
+    <!-- PRODUK LAINNYA -->
+    <section class="xp" aria-labelledby="xp-title">
+        <div class="xp__in">
+            <p class="xp__label">Produk lainnya</p>
+            <h2 id="xp-title" class="xp__title">Produk lain dari Overkreatif</h2>
+            <div class="xp__grid">
+            <a class="xp__card" href="billfolio"><span class="xp__thumb"><img src="assets/dashboard-billfolio-480.webp" width="480" height="300" loading="lazy" decoding="async" alt="" /></span><span><strong>BillFolio</strong><span class="xp__sub">Invoice &amp; cash flow dengan AI</span></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="xp__card" href="rentfolio"><span class="xp__thumb"><img src="assets/katalog-rentfolio-480.webp" width="480" height="300" loading="lazy" decoding="async" alt="" /></span><span><strong>RentFolio</strong><span class="xp__sub">Katalog sewa &amp; cek ketersediaan</span></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+        </div>
+    </section>
+
         <section id="demo" class="bg-brand py-20 text-primary-foreground sm:py-28 lg:py-36">
           <div class="mx-auto w-[min(1000px,100%-2rem)] text-center">
             <div class="text-[13px] font-black tracking-[0.14em] text-white/70">08 / PRODUK OVERKREATIF</div>
@@ -712,6 +754,8 @@
         <div class="mx-auto flex w-[min(1240px,100%-2rem)] flex-col items-start justify-between gap-6 sm:flex-row sm:items-center"><img src="assets/logo-200.webp" srcset="assets/logo-200.webp 1x, assets/logo-400.webp 2x" width="200" height="99" alt="Overkreatif" class="brightness-0 invert" style="width:100px;height:auto" />
           <div class="flex flex-wrap gap-6 text-[13px] font-extrabold text-white/60"><a href="#masalah" class="hover:text-white">Tantangan</a><a href="#fitur" class="hover:text-white">Fitur</a><a href="#produk" class="hover:text-white">Produk</a><a href="#cara-kerja" class="hover:text-white">Cara Kerja</a><a href="#cocok" class="hover:text-white">Untuk Siapa</a></div><small class="text-white/45">© 2026 Overkreatif. Hak cipta dilindungi.</small>
         </div>
+        <div class="xp-foot" role="navigation" aria-label="Produk Overkreatif"><span class="xp-foot__label">Produk Overkreatif</span><a href="stockfolio" aria-current="page">StockFolio</a><a href="billfolio">BillFolio</a><a href="rentfolio">RentFolio</a></div>
+
       </footer>
     </div>
     <script>
