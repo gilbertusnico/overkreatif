@@ -16,7 +16,7 @@ const h = crypto.createHash("sha1");
 built.forEach((f) => h.update(fs.readFileSync(path.join(root, "js", f))));
 const v = h.digest("hex").slice(0, 10);
 
-const pages = ["index.html", "products/stockfolio.html", "products/billfolio.html", "products/rentfolio.html", "layanan/pembuatan-website.html", "layanan/identitas-merek.html", "layanan/pembuatan-aplikasi-mobile.html", "layanan/digital-marketing.html", "404.html"];
+const pages = ["index.html", "products/stockfolio.html", "products/billfolio.html", "products/rentfolio.html", "layanan/pembuatan-website.html", "layanan/identitas-merek.html", "layanan/pembuatan-aplikasi-mobile.html", "layanan/digital-marketing.html", "layanan/fotografi-videografi.html", "404.html"];
 pages.forEach((p) => {
   const file = path.join(root, p);
   const src = fs.readFileSync(file, "utf8");
