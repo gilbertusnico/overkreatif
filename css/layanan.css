@@ -308,9 +308,11 @@
     .process-step-box.is-active > span{ color:#fff; }
     /* Mobile process timeline: dots centred on the rail, and the rail only runs from the first dot
        to the last one (a segment per step down to the next dot; steps are 4rem apart, dots 40px). */
-    #system .show-tablet-mobile{ border-left-color:transparent; }
-    #system .show-tablet-mobile > .relative > .absolute.rounded-full{ left:-68px; }
-    #system .show-tablet-mobile > .relative:not(:last-child)::before{ content:""; position:absolute; left:-49px; width:1px;
+    #system .show-tablet-mobile, #proses .show-tablet-mobile{ border-left-color:transparent; }
+    #system .show-tablet-mobile > .relative > .absolute.rounded-full,
+    #proses .show-tablet-mobile > .relative > .absolute.rounded-full{ left:-68px; }
+    #system .show-tablet-mobile > .relative:not(:last-child)::before,
+    #proses .show-tablet-mobile > .relative:not(:last-child)::before{ content:""; position:absolute; left:-49px; width:1px;
       top:20px; bottom:calc(-4rem - 20px); background:rgb(115 118 135 / .3); pointer-events:none; }
     .timeline-progress{ position:absolute; left:-1px; top:0; bottom:0; width:2px; background:linear-gradient(180deg,#60a5fa,#2563eb); transform-origin:top center; border-radius:2px; }
     html:not(.motion-ready) .process-line{ display:none; }

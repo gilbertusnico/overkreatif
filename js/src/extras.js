@@ -164,6 +164,16 @@ const settled = (heading) =>
     (n) => n.style && (n.style.transform || n.style.opacity || n.style.clipPath)
   );
 
+// An inline box is taller than a tightly leaded line (Nunito's ascent + descent is ~1.36em), so on a
+// wrapped display heading (leading ~1.05) an underline at the box bottom lands on the next line's
+// capitals. Pull it up to just under the descenders there; normal leading keeps the default gap.
+function underPad(el) {
+  const cs = getComputedStyle(el);
+  const fs = parseFloat(cs.fontSize);
+  const lh = parseFloat(cs.lineHeight);
+  return lh && lh / fs < 1.25 ? -Math.round(fs * 0.08) : 3;
+}
+
 export function initNotes(defaults = {}) {
   const marks = document.querySelectorAll("[data-annotate]");
   if (!marks.length) return;
@@ -213,7 +223,7 @@ export function initNotes(defaults = {}) {
         strokeWidth: type === "highlight" ? 1 : type === "circle" ? 2 : 2.5,
         // highlight: slightly slimmer than the line box, like a marker stroke, so tight display
         // headings don't get the line above/below painted over
-        padding: type === "circle" ? [6, 7] : type === "highlight" ? [-Math.round(parseFloat(getComputedStyle(target).fontSize) * 0.12), 4] : 3,
+        padding: type === "circle" ? [6, 7] : type === "highlight" ? [-Math.round(parseFloat(getComputedStyle(target).fontSize) * 0.12), 4] : underPad(target),
         iterations: type === "circle" ? 1 : 2,
         multiline: type === "underline" || type === "highlight",
       });
@@ -236,6 +246,14 @@ export function initNotes(defaults = {}) {
       if (note && shown) note.hide();
       shown = false;
     };
+
+    // Rough Notation only re-measures on window resize (its ResizeObserver watches the inline mark,
+    // which never reports). Text can reflow without one: the web font swapping in, the phone's text
+    // size setting, content above changing width. Redraw (without animating) when the heading's box
+    // changes or once the fonts are in, so the lines follow the words.
+    const refresh = () => note && shown && note.refresh();
+    if ("ResizeObserver" in window) new ResizeObserver(refresh).observe(heading);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
 
     if (still) return show(0); // reduced motion: static marks, no replay
 
