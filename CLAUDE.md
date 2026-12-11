@@ -42,6 +42,9 @@
 - Reduced motion selalu dihormati: animasi jadi frame diam atau langsung tampil. Lightbox dan menu tetap berfungsi.
 - Efek berat (Vanta, footer canvas, Lottie) hanya jalan saat terlihat atau setelah interaksi, supaya skor PageSpeed aman.
 
+## Layanan
+- **6 layanan** (Des 2026): Identitas Merek, Pengembangan Website, Aplikasi Mobile, Digital Marketing, Pengujian Keamanan Siber, Fotografi & Videografi. **Solusi AI sudah dihapus** dari semua halaman (kartu, footer, layanan terkait, FAQ, JSON-LD, llms.txt) karena user belum menentukan penawarannya; jangan dimunculkan lagi tanpa diminta. Fitur AI di produk BillFolio tetap ada.
+
 ## Fitur yang sudah ada (ringkas)
 - **Homepage:**
   - Hero full-bleed + NET. Di ≥1280×820, hero + strip klien mengisi satu layar. ≥1536px judul 3.85rem; ≥2200px kontainer 1640px.
