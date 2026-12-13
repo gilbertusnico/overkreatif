@@ -17,6 +17,7 @@ import { animate as motionAnimate, scroll, inView, hover } from "motion";
 import { primeDraw, playDraw, drawInView, rippleFactors, scramble } from "./fx.js";
 import { heroNet, initNotes, initLotties } from "./extras.js";
 import { initFooterCity } from "./footer-city.js";
+import { initXmas, icy } from "./xmas.js";
 import { initLightbox } from "./lightbox.js";
 
 /* Motion commits an animation's final values as inline styles one frame after its
@@ -910,7 +911,7 @@ const netMasks = {
 const netSmall = window.matchMedia("(max-width: 767px)").matches;
 document.querySelectorAll("[data-net-color]").forEach((hero) =>
   heroNet(hero, {
-    color: parseInt(hero.dataset.netColor.replace("#", ""), 16),
+    color: icy(parseInt(hero.dataset.netColor.replace("#", ""), 16)),
     opacity: parseFloat(hero.dataset.netOpacity || "1") * (netSmall ? 0.7 : 1),
     mask: netSmall ? netMasks.small : netMasks[hero.dataset.netMask] || "",
     maxHeight: hero.dataset.netHeight || "",
@@ -920,3 +921,4 @@ document.querySelectorAll("[data-net-color]").forEach((hero) =>
 initNotes();
 initLotties();
 initFooterCity();
+initXmas();
