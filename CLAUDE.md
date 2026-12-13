@@ -27,6 +27,7 @@
     - `js/src/extras.js`: `heroNet` (Vanta NET, mulai setelah interaksi pertama, 30fps, mask per halaman), `initNotes` (Rough Notation `[data-annotate]`, `data-annotate-sm`, lingkaran → garis bawah di <640px), `initLotties` (`[data-lottie]`)
     - `js/src/vanta-net.js` → `js/vanta-net.min.js` (Vanta + three r134 yang dipangkas, `VertexColors: true`)
     - `js/src/lottie.js` → `js/lottie.min.js` (lottie_light)
+    - `js/src/xmas.js`: tema Natal, **otomatis aktif 1 Des – 6 Jan** (tanggal lokal pengunjung; tes dengan `?xmas=1` / `?xmas=0`). Isinya: salju ringan (canvas fixed, 30/16 butir, 30fps, mulai setelah load), topi Santa SVG yang jatuh ke logo header lalu goyang (goyang lagi saat hover), embun beku di atas hero (`[data-net-color]`), warna NET hero lebih dingin (`icy()`), dan `xmasOn` dipakai footer-city (salju di atap & tanah, lampu kelap-kelip, topi di bola). Reduced motion: tanpa salju, topi diam. Dipanggil dari `motion.js` & `products-motion.js`.
     - `js/src/footer-city.js`: animasi footer "Kota Digital" (canvas, maks 60fps; bola AI jalan sendiri, **tidak** ikut kursor; klik/tap bikin loncat; tinggi bola mengikuti tanah yang dihaluskan), dipasang lewat `[data-city]` di semua footer
 - **Lottie:** dibuat sendiri dengan `tools/lottie/build.py` → `products/assets/lottie/*.json` dan `img/lottie/services-journey.json`.
 - **Gambar:**

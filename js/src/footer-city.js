@@ -6,7 +6,10 @@
  * The orb drifts on its own; a click or tap makes it hop.
  * Markup: <div class="fx-city" data-city data-city-ink="rgba(...)" data-city-accent="#..."></div>
  * Runs only while visible (capped at 60 fps); reduced motion draws one still frame.
+ * Christmas season (xmas.js): snow on the rooftops and the ground, twinkling string lights on the
+ * bigger objects, and a Santa hat on the orb.
  */
+import { xmasOn } from "./xmas.js";
 
 // deterministic pseudo-random number in [0,1) for an integer seed
 const hash = (n) => {
@@ -195,6 +198,40 @@ const SHAPES = {
     });
   },
 };
+// flat tops that collect snow / carry string lights: [half width, top y]
+const TOPS = { browser: [36, -52], phone: [14, -54], rack: [18, -64], chip: [16, -40], chat: [20, -46], lock: [9, -39] };
+const LIGHTS = ["browser", "rack", "chip", "chat"];
+const BULBS = ["#e5484d", "#f5b301", "#2f9e44", "#3b82f6"];
+const SNOW_FILL = "#f4f8ff";
+const SNOW_EDGE = "rgba(140,172,222,.9)";
+
+function snowCap(c, type, scale) {
+  const t = TOPS[type];
+  if (!t) return;
+  const [w, y] = t;
+  c.save();
+  c.setLineDash([]);
+  c.lineWidth = 1 / scale;
+  c.fillStyle = SNOW_FILL;
+  c.strokeStyle = SNOW_EDGE;
+  c.beginPath();
+  c.moveTo(-w - 1.5, y + 1);
+  const n = Math.max(2, Math.round(w / 8));
+  for (let i = 0; i < n; i++) {
+    const x0 = -w - 1.5 + ((2 * w + 3) * i) / n;
+    const x1 = -w - 1.5 + ((2 * w + 3) * (i + 1)) / n;
+    c.quadraticCurveTo((x0 + x1) / 2, y - 4.5 - ((i * 7) % 3), x1, y + (i === n - 1 ? 1 : -0.5));
+  }
+  // a small drip on the right side
+  c.lineTo(w + 1.5, y + 3.5);
+  c.quadraticCurveTo(w - 1, y + 4.5, w - 2.5, y + 1.5);
+  c.lineTo(-w - 1.5, y + 1.5);
+  c.closePath();
+  c.fill();
+  c.stroke();
+  c.restore();
+}
+
 const NEAR = ["browser", "phone", "chart", "lock", "chat", "rack", "chip"];
 const FAR = ["cloud", "tower", "rack", "cloud", "tower"];
 
@@ -213,6 +250,7 @@ function makeSprite(type, scale, ink, accent, lit, dpr) {
   c.lineCap = "round";
   c.setLineDash([0.01, 3.4 / scale]); // round dots
   SHAPES[type](c, lit, accent);
+  if (xmasOn) snowCap(c, type, scale);
   return { cv, w: W * 2, h: H, ox: W, oy: H - 4 };
 }
 
@@ -247,6 +285,7 @@ function city(box) {
     canvas.height = Math.round(H * dpr);
     sprites = {};
     const ns = small ? 0.82 : 1.08;
+    state.ns = ns;
     NEAR.forEach((t) => {
       sprites[t] = makeSprite(t, ns, ink, accent, false, dpr);
       sprites[t + ":lit"] = makeSprite(t, ns, ink, accent, true, dpr);
@@ -293,6 +332,41 @@ function city(box) {
     ctx.setLineDash([0.01, gap]);
     ctx.stroke();
   };
+
+  // a sagging string of twinkling bulbs just under the snowy top of an object
+  function lights(ox, oy, type, seed, t) {
+    const [w, top] = TOPS[type];
+    const k = state.ns;
+    const y = oy + (top + 5) * k;
+    const x1 = ox - (w - 3) * k;
+    const x2 = ox + (w - 3) * k;
+    const sag = 5 * k;
+    const at = (u) => [x1 + (x2 - x1) * u, y + Math.sin(Math.PI * u) * sag];
+    ctx.save();
+    ctx.setLineDash([]);
+    ctx.lineWidth = 0.8;
+    ctx.strokeStyle = faint;
+    ctx.beginPath();
+    ctx.moveTo(x1, y);
+    ctx.quadraticCurveTo(ox, y + sag * 2, x2, y);
+    ctx.stroke();
+    const n = w >= 30 ? 6 : 4;
+    for (let j = 0; j < n; j++) {
+      const [bx, by] = at((j + 0.5) / n);
+      const tw = reduce ? 1 : 0.45 + 0.55 * Math.max(0, Math.sin(t * 2.4 + j * 1.7 + seed));
+      const col = BULBS[(j + seed) % BULBS.length];
+      ctx.globalAlpha = tw * 0.35;
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.arc(bx, by + 1.5, 4.2 * k, 0, 7);
+      ctx.fill();
+      ctx.globalAlpha = 0.55 + tw * 0.45;
+      ctx.beginPath();
+      ctx.arc(bx, by + 1.5, 1.9 * k, 0, 7);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
 
   function draw(now) {
     const t = now / 1000;
@@ -348,6 +422,18 @@ function city(box) {
       ctx.lineTo(x0 + ramp, groundBase() + b);
       ctx.lineTo(x0 + SEG, groundBase() + b);
       ctx.stroke();
+      if (xmasOn) {
+        ctx.save();
+        ctx.setLineDash([]);
+        ctx.lineWidth = 2.6;
+        ctx.strokeStyle = "rgba(170,198,238,.6)";
+        ctx.beginPath();
+        ctx.moveTo(x0, groundBase() + a - 2);
+        ctx.lineTo(x0 + ramp, groundBase() + b - 2);
+        ctx.lineTo(x0 + SEG, groundBase() + b - 2);
+        ctx.stroke();
+        ctx.restore();
+      }
       if (ramp) {
         ctx.fillStyle = ink;
         ctx.beginPath();
@@ -369,6 +455,7 @@ function city(box) {
         const la = lt ? Math.max(0, 1 - (now - lt) / 1800) : 0;
         blit(type, ox, oy, 1 - la * 0.6);
         if (la > 0) blit(type + ":lit", ox, oy, la);
+        if (xmasOn && LIGHTS.includes(type)) lights(ox, oy, type, i, t);
       }
     }
 
@@ -433,9 +520,30 @@ function city(box) {
       ctx.ellipse(state.x + ex + s * r * 0.34, orbY + r * 0.05, r * 0.14, closed ? r * 0.03 : r * 0.2, 0, 0, 7);
       ctx.fill();
     });
+    if (xmasOn) {
+      // Santa hat, tip flopping back against the direction of travel
+      const hx = state.x;
+      const hy = orbY - r * 0.62;
+      const tipX = hx - state.dir * r * 1.05 + Math.sin(t * 2.1) * r * 0.08;
+      const tipY = hy - r * 1.05;
+      ctx.fillStyle = "#d9262f";
+      ctx.beginPath();
+      ctx.moveTo(hx - r * 0.82, hy);
+      ctx.quadraticCurveTo(hx - r * 0.2, hy - r * 1.25, tipX, tipY);
+      ctx.quadraticCurveTo(hx + r * 0.25, hy - r * 0.9, hx + r * 0.82, hy);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#fff";
+      ctx.beginPath();
+      ctx.ellipse(hx, hy, r * 0.92, r * 0.26, 0, 0, 7);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(tipX, tipY, r * 0.24, 0, 7);
+      ctx.fill();
+    }
     // sparkle
     const tw = 0.6 + Math.sin(t * 3.2) * 0.4;
-    const sx = state.x + r * 0.9;
+    const sx = state.x + (xmasOn ? r * 1.25 : r * 0.9);
     const sy = orbY - r * 1.5;
     const sr = 2.5 + tw * 2;
     ctx.fillStyle = accent;
