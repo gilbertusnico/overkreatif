@@ -559,7 +559,7 @@
     .svc-bg-host{position:relative;isolation:isolate;overflow:clip}
     .svc-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:clip}
     .svc-bg svg{display:block;overflow:visible}
-    .svc-bg [data-parallax-rot],.fv-lens [data-parallax-rot],.im-construct [data-parallax-rot],.ap-phone [data-parallax-rot]{transform-box:fill-box;transform-origin:50% 50%}
+    .svc-bg [data-parallax-rot],.fv-lens [data-parallax-rot],.im-construct [data-parallax-rot],.ap-phone [data-parallax-rot],.mk-target [data-parallax-rot]{transform-box:fill-box;transform-origin:50% 50%}
     /* hero: big lens behind the illustration + viewfinder corners */
     .fv-lens{position:absolute;z-index:-1;left:50%;top:50%;width:112%;aspect-ratio:1;margin:-56% 0 0 -56%;pointer-events:none;color:rgba(0,82,255,.13)}
     .fv-lens svg{width:100%;height:100%}
@@ -749,4 +749,35 @@
       .ap-tap{right:-14px;bottom:-10px;width:26px;height:26px}
       .ap-ghost{width:150px;height:300px;right:-50px}
       .ap-swipe{top:10%;left:-30%;right:-30%}
+    }
+
+    /* Digital Marketing: grafik, target, reaksi, kursor klik (tanpa angka) */
+    .mk-chart{position:absolute;color:rgba(0,82,255,.14)}
+    .mk-chart svg{display:block;width:100%;height:auto;overflow:visible}
+    .mk-chart--hero{width:460px;left:34%;bottom:6%}
+    .mk-chart--dark{width:620px;right:-60px;top:10%;color:rgba(255,255,255,.05)}
+    .mk-target{position:absolute;z-index:-1;left:50%;top:50%;width:104%;aspect-ratio:1;margin:-52% 0 0 -52%;pointer-events:none;color:rgba(0,82,255,.14)}
+    .mk-target svg{width:100%;height:100%;overflow:visible}
+    .mk-bub{position:absolute;color:rgba(0,82,255,.15)}
+    .mk-bub svg{display:block;width:100%;height:auto;overflow:visible}
+    .mk-bub--a{width:70px;left:34%;top:5%}.mk-bub--b{width:58px;right:3%;bottom:4%;color:rgba(27,28,28,.08)}.mk-bub--c{width:48px;left:-12px;bottom:16%;color:rgba(27,28,28,.08)}
+    .mk-hash{position:absolute;left:22%;bottom:-30px;font-size:200px;font-weight:900;line-height:1;color:rgba(0,82,255,.05)}
+    .mk-bars{position:absolute;right:4%;top:9%;width:200px;color:rgba(0,82,255,.12)}
+    .mk-bars>svg{display:block;width:100%;height:auto}
+    .mk-cursor{position:absolute;right:-6px;top:-18px;width:26px;color:rgba(0,82,255,.5)}
+    .mk-cursor svg{display:block;width:100%;height:auto}
+    .mk-aim{position:absolute;right:-40px;bottom:-14px;width:40px;height:40px;border-radius:50%;border:2px solid rgba(0,82,255,.45);pointer-events:none;background:radial-gradient(circle,rgba(0,82,255,.5) 0 3px,transparent 4px),radial-gradient(circle,transparent 0 9px,rgba(0,82,255,.3) 10px 11px,transparent 12px)}
+    .mk-aim::before,.mk-aim::after{content:"";position:absolute;background:rgba(0,82,255,.45)}
+    .mk-aim::before{left:50%;top:-8px;bottom:-8px;width:2px;margin-left:-1px;-webkit-mask:linear-gradient(#000 0 8px,transparent 8px calc(100% - 8px),#000 0);mask:linear-gradient(#000 0 8px,transparent 8px calc(100% - 8px),#000 0)}
+    .mk-aim::after{top:50%;left:-8px;right:-8px;height:2px;margin-top:-1px;-webkit-mask:linear-gradient(90deg,#000 0 8px,transparent 8px calc(100% - 8px),#000 0);mask:linear-gradient(90deg,#000 0 8px,transparent 8px calc(100% - 8px),#000 0)}
+    .mk-trend{position:absolute;left:-5%;right:-5%;top:1%;color:rgba(0,82,255,.16)}
+    .mk-trend svg{width:100%;height:auto;overflow:visible}
+    @media (max-width:767px){
+      .mk-chart--hero{width:240px;left:auto;right:-40px;bottom:2%}
+      .mk-chart--dark{width:360px;right:-120px}
+      .mk-bub--a{width:50px;left:auto;right:-8px;top:2%}.mk-bub--c{display:none}
+      .mk-hash{font-size:130px;left:auto;right:4%}
+      .mk-bars{display:none}
+      .mk-aim{right:-14px;bottom:-10px;width:30px;height:30px}
+      .mk-trend{top:1%;left:-40%;right:-40%}
     }
