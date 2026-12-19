@@ -286,10 +286,11 @@
 
     <main>
     <!-- Hero -->
-    <section class="overflow-hidden hero-motion svc-hero" data-hero data-net-color="#0052ff" data-net-opacity="0.5" data-net-mask="left">
+    <section class="overflow-hidden hero-motion svc-hero svc-bg-host" data-hero data-net-color="#0052ff" data-net-opacity="0.5" data-net-mask="left">
       <div class="hero-inner px-margin-mobile md:px-margin-desktop pt-8 pb-stack-lg md:pt-10 md:pb-24 max-w-[1440px] mx-auto">
         <span class="hero-blob hero-blob--a" aria-hidden="true"></span>
         <span class="hero-blob hero-blob--b" aria-hidden="true"></span>
+        <div class="svc-bg" aria-hidden="true"><div class="wb-dots"></div></div>
         <nav class="crumbs" aria-label="Breadcrumb" data-reveal="fade">
           <ol>
             <li><a href="../">Beranda</a></li>
@@ -316,6 +317,7 @@
             </div>
           </div>
           <div class="svc-hero-visual" data-hero-visual>
+            <div class="wb-frame" aria-hidden="true"><div data-parallax="40"><svg viewBox="0 0 600 400" fill="none" stroke="currentColor" stroke-width="2" focusable="false"><rect x="1" y="1" width="598" height="398" rx="16"/><path d="M1 44H599"/><circle cx="26" cy="22" r="5"/><circle cx="44" cy="22" r="5"/><circle cx="62" cy="22" r="5"/><rect x="190" y="12" width="220" height="20" rx="10"/><text x="300" y="27" fill="currentColor" stroke="none" font-size="11" font-weight="700" text-anchor="middle" font-family="ui-monospace,Menlo,monospace">overkreatif.com</text><rect x="28" y="70" width="250" height="18" rx="4"/><rect x="28" y="98" width="180" height="10" rx="3"/><rect x="28" y="116" width="200" height="10" rx="3"/><rect x="28" y="146" width="100" height="30" rx="15"/><rect x="312" y="66" width="260" height="130" rx="10" stroke-dasharray="6 6"/><path d="M312 66l260 130M572 66L312 196" stroke-width="1" opacity=".6"/><rect x="28" y="226" width="170" height="146" rx="10"/><rect x="215" y="226" width="170" height="146" rx="10"/><rect x="402" y="226" width="170" height="146" rx="10"/></svg></div></div>
             <img class="svc-shot svc-shot--back" decoding="async" src="../img/work/kordate-840.webp" srcset="../img/work/kordate-840.webp 840w, ../img/work/kordate-1400.webp 1400w" sizes="(min-width: 1024px) 38vw, 80vw" width="1672" height="941" alt="Website portal berita Kordate karya Overkreatif" />
             <img class="svc-shot svc-shot--front" fetchpriority="high" decoding="async" src="../img/work/sjm-840.webp" srcset="../img/work/sjm-840.webp 840w, ../img/work/sjm-1400.webp 1400w" sizes="(min-width: 1024px) 38vw, 80vw" width="1672" height="941" alt="Website pembiayaan motor SJM karya Overkreatif" />
           </div>
@@ -324,7 +326,12 @@
     </section>
 
     <!-- Jenis website -->
-    <section class="px-margin-mobile md:px-margin-desktop py-section-gap max-w-[1440px] mx-auto bgservices" id="jenis">
+    <section class="px-margin-mobile md:px-margin-desktop py-section-gap max-w-[1440px] mx-auto bgservices svc-bg-host" id="jenis">
+      <div class="svc-bg" aria-hidden="true">
+        <div class="wb-code wb-code--a" data-parallax-x="120"><b>&lt;section</b> class="hero"<b>&gt;</b>  <b>&lt;h1&gt;</b>Bisnis kamu, online.<b>&lt;/h1&gt;</b>  <b>&lt;a</b> href="/kontak"<b>&gt;</b>Hubungi kami<b>&lt;/a&gt;</b>  <b>&lt;/section&gt;</b>   <b>&lt;section</b> class="hero"<b>&gt;</b>  <b>&lt;h1&gt;</b>Bisnis kamu, online.<b>&lt;/h1&gt;</b>  <b>&lt;a</b> href="/kontak"<b>&gt;</b>Hubungi kami<b>&lt;/a&gt;</b>  <b>&lt;/section&gt;</b>   <b>&lt;section</b> class="hero"<b>&gt;</b>  <b>&lt;h1&gt;</b>Bisnis kamu, online.<b>&lt;/h1&gt;</b>  <b>&lt;a</b> href="/kontak"<b>&gt;</b>Hubungi kami<b>&lt;/a&gt;</b>  <b>&lt;/section&gt;</b>   </div>
+        <div class="wb-code wb-code--b" data-parallax-x="-140">.hero { display: grid; gap: 2rem; }   @media (min-width: 768px) { .grid { grid-template-columns: repeat(3, 1fr); } }   .hero { display: grid; gap: 2rem; }   @media (min-width: 768px) { .grid { grid-template-columns: repeat(3, 1fr); } }   .hero { display: grid; gap: 2rem; }   @media (min-width: 768px) { .grid { grid-template-columns: repeat(3, 1fr); } }   </div>
+        <div class="wb-code wb-code--c" data-parallax-x="90"><b>const</b> menu = document.querySelector(".nav");  menu.addEventListener("click", toggle);   <b>const</b> menu = document.querySelector(".nav");  menu.addEventListener("click", toggle);   <b>const</b> menu = document.querySelector(".nav");  menu.addEventListener("click", toggle);   <b>const</b> menu = document.querySelector(".nav");  menu.addEventListener("click", toggle);   </div>
+      </div>
       <div class="grid grid-cols-1 xl:grid-cols-3 gap-12 xl:gap-16">
         <div class="services-intro" data-reveal="left">
           <p class="text-label-caps font-label-caps text-primary-container mb-2" data-scramble>JENIS WEBSITE</p>
@@ -365,8 +372,10 @@
     </section>
 
     <!-- Yang kamu dapat -->
-    <section class="px-margin-mobile md:px-margin-desktop py-stack-lg max-w-[1440px] mx-auto border-t border-outline-variant/20 pt-24" id="fitur">
-      <div class="mb-16" data-reveal="blur">
+    <section class="px-margin-mobile md:px-margin-desktop py-stack-lg max-w-[1440px] mx-auto border-t border-outline-variant/20 pt-24 svc-bg-host" id="fitur">
+      <div class="svc-bg" aria-hidden="true"><div class="wb-cols"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+      <div class="mb-16 fv-lock-host" data-reveal="blur">
+        <span class="wb-select" data-focus-lock data-size="Fill × Hug" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <p class="text-label-caps font-label-caps text-primary-container mb-2" data-scramble>YANG KAMU DAPAT</p>
         <h2 class="text-headline-md md:text-5xl font-black">Bukan cuma tampilan. <br class="hide-mobile" />Website yang <span class="text-primary-container" data-annotate="highlight" data-annotate-color="rgba(37,99,235,.16)">siap kerja.</span></h2>
       </div>
@@ -379,9 +388,16 @@
     </section>
 
     <!-- Proses -->
-    <section class="bg-on-background text-white py-section-gap mt-section-gap overflow-hidden relative" id="proses">
+    <section class="bg-on-background text-white py-section-gap mt-section-gap overflow-hidden relative svc-bg-host" id="proses">
       <span class="system-glow system-glow--a" data-parallax="80" aria-hidden="true"></span>
       <span class="system-glow system-glow--b" data-parallax="-60" aria-hidden="true"></span>
+      <div class="svc-bg" aria-hidden="true">
+        <span class="wb-term wb-term--tl" data-parallax="24">$ npm run build</span>
+        <span class="wb-term wb-term--tr" data-parallax="24">&lt;html lang="id"&gt;</span>
+        <span class="wb-term wb-term--bl" data-parallax="-24">$ git push origin main</span>
+        <span class="wb-term wb-term--br" data-parallax="-24"><em>✓</em> online</span>
+        <div class="wb-brace"><div data-parallax="-80" data-parallax-rot="-8"><svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M120 60 40 150l80 90M280 60l80 90-80 90M230 40l-60 220"/></svg></div></div>
+      </div>
       <div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
         <div class="mb-20 m-24-mobile text-center" data-reveal="blur">
           <p class="text-label-caps font-label-caps text-primary-fixed mb-4" data-scramble>ALUR PENGERJAAN</p>
@@ -471,7 +487,12 @@
     </section>
 
     <!-- Contoh proyek -->
-    <section class="px-margin-mobile md:px-margin-desktop py-section-gap max-w-[1440px] mx-auto" id="work">
+    <section class="px-margin-mobile md:px-margin-desktop py-section-gap max-w-[1440px] mx-auto svc-bg-host" id="work">
+      <div class="svc-bg" aria-hidden="true">
+        <div class="wb-ui wb-ui--btn"><div data-parallax="50"></div></div>
+        <div class="wb-ui wb-ui--toggle"><div data-parallax="90"></div></div>
+        <div class="wb-ui wb-ui--card"><div data-parallax="-40"></div></div>
+      </div>
       <div class="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6" data-reveal="blur">
         <div>
           <p class="text-label-caps font-label-caps text-primary-container mb-2" data-scramble>CONTOH PROYEK</p>
@@ -580,6 +601,7 @@
     <section class="px-margin-mobile md:px-margin-desktop py-section-gap max-w-[1440px] mx-auto final-cta">
       <div class="bg-primary-container rounded-[40px] p-12 md:p-24 text-white relative overflow-hidden flex flex-col md:flex-row justify-between items-center gap-12 div-cta" data-reveal="scale">
         <span class="cta-orb" data-parallax="40" aria-hidden="true"></span>
+        <span class="wb-sym wb-sym--a" aria-hidden="true">&lt;/&gt;</span><span class="wb-sym wb-sym--b" aria-hidden="true">{ }</span><span class="wb-sym wb-sym--c" aria-hidden="true">;</span><span class="wb-sym wb-sym--d" aria-hidden="true">#</span>
         <div class="relative z-10 max-w-xl">
           <h2 class="text-display-lg-mobile md:text-5xl font-black mb-6">Siap punya website baru?</h2>
           <p class="opacity-90 text-lg">Ceritakan bisnismu dan website yang kamu bayangkan. Konsultasinya gratis.</p>
