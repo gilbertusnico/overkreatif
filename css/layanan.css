@@ -559,7 +559,7 @@
     .svc-bg-host{position:relative;isolation:isolate;overflow:clip}
     .svc-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:clip}
     .svc-bg svg{display:block;overflow:visible}
-    .svc-bg [data-parallax-rot],.fv-lens [data-parallax-rot],.im-construct [data-parallax-rot]{transform-box:fill-box;transform-origin:50% 50%}
+    .svc-bg [data-parallax-rot],.fv-lens [data-parallax-rot],.im-construct [data-parallax-rot],.ap-phone [data-parallax-rot]{transform-box:fill-box;transform-origin:50% 50%}
     /* hero: big lens behind the illustration + viewfinder corners */
     .fv-lens{position:absolute;z-index:-1;left:50%;top:50%;width:112%;aspect-ratio:1;margin:-56% 0 0 -56%;pointer-events:none;color:rgba(0,82,255,.13)}
     .fv-lens svg{width:100%;height:100%}
@@ -713,3 +713,40 @@
       .im-glyph{font-size:260px;right:-60px}
     }
     @media (prefers-reduced-motion:reduce){.im-float{animation:none}}
+
+    /* Aplikasi Mobile: outline HP, ikon app, status bar, notifikasi, gesture */
+    .ap-phone{position:absolute;z-index:-1;left:50%;top:50%;width:46%;aspect-ratio:1/2;margin:-46% 0 0 -23%;pointer-events:none;color:rgba(0,82,255,.16)}
+    .ap-phone svg,.ap-tilt svg,.ap-ghost svg{width:100%;height:100%;overflow:visible;display:block}
+    .ap-icon{position:absolute;color:rgba(0,82,255,.18)}
+    .ap-icon svg{display:block;width:100%;height:auto;overflow:visible}
+    .ap-icon--h1{width:64px;left:44%;top:70%}.ap-icon--h2{width:46px;left:52%;top:14%;color:rgba(0,82,255,.13)}
+    .ap-grid{position:absolute;width:230px;left:30%;top:4%;color:rgba(0,82,255,.12)}
+    .ap-grid svg{display:block;width:100%;height:auto;overflow:visible}
+    .ap-tilt{position:absolute;width:120px;height:240px;left:-30px;bottom:6%;color:rgba(27,28,28,.07)}
+    .ap-status-wrap{position:absolute;right:4%;top:10%}
+    .ap-status{display:flex;align-items:center;gap:14px;font:800 15px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(0,82,255,.32)}
+    .ap-status svg{width:64px;height:14px}
+    .ap-notif-wrap{position:absolute;right:-50px;bottom:1%;display:flex;flex-direction:column;gap:12px}
+    .ap-notif{display:flex;gap:12px;align-items:center;width:240px;padding:14px;border-radius:18px;border:1.5px solid rgba(0,82,255,.12);background:rgba(255,255,255,.35)}
+    .ap-notif+.ap-notif{margin-left:28px;opacity:.6}
+    .ap-notif i{width:34px;height:34px;border-radius:10px;background:rgba(0,82,255,.14);flex:none}
+    .ap-notif div{flex:1;display:flex;flex-direction:column;gap:7px}
+    .ap-notif b{display:block;height:7px;border-radius:4px;background:rgba(27,28,28,.08)}
+    .ap-notif b:first-child{width:55%;background:rgba(0,82,255,.16)}
+    .ap-tap{position:absolute;right:-34px;bottom:-12px;width:34px;height:34px;border-radius:50%;background:rgba(0,82,255,.14);border:2px solid rgba(0,82,255,.45);pointer-events:none;box-shadow:0 0 0 10px rgba(0,82,255,.07)}
+    .ap-ghost{position:absolute;right:4%;top:6%;width:230px;height:460px;color:rgba(255,255,255,.05)}
+    .ap-swipe{position:absolute;left:-5%;right:-5%;top:20%;color:rgba(0,82,255,.16)}
+    .ap-swipe svg{width:100%;height:auto;overflow:visible}
+    .ap-float--a{width:56px;right:20%;top:12%}.ap-float--b{width:44px;right:7%;bottom:16%;animation-duration:11s;animation-delay:-4s}
+    .ap-float--c{width:50px;left:40%;bottom:6%;animation-duration:17s;animation-delay:-8s}.ap-float--d{width:36px;left:7%;top:14%;animation-duration:12s;animation-delay:-2s}
+    @media (max-width:767px){
+      .ap-phone{width:52%;margin:-52% 0 0 -26%}
+      .ap-icon--h1{width:44px;left:auto;right:-10px;top:auto;bottom:4%}.ap-icon--h2{display:none}
+      .ap-grid{width:150px;left:auto;right:-40px;top:2%}
+      .ap-tilt{width:80px;height:160px;left:-40px}
+      .ap-status-wrap{display:none}
+      .ap-notif-wrap{right:-60px;bottom:2%}.ap-notif{width:200px}
+      .ap-tap{right:-14px;bottom:-10px;width:26px;height:26px}
+      .ap-ghost{width:150px;height:300px;right:-50px}
+      .ap-swipe{top:10%;left:-30%;right:-30%}
+    }
