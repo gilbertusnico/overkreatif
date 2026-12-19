@@ -553,3 +553,71 @@
     @keyframes fvBlink{to{opacity:.15}}
     @keyframes fvFocus{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(.9)}}
     @media (prefers-reduced-motion: reduce){ .fv-rec::before,.fv-focus{animation:none} }
+
+    /* Per-service background motifs (decorative, behind the content; parallax via motion.js
+       [data-parallax], [data-parallax-x], [data-parallax-rot], [data-focus-lock]). Photo & video: camera. */
+    .svc-bg-host{position:relative;isolation:isolate;overflow:clip}
+    .svc-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:clip}
+    .svc-bg svg{display:block;overflow:visible}
+    .svc-bg [data-parallax-rot],.fv-lens [data-parallax-rot]{transform-box:fill-box;transform-origin:50% 50%}
+    /* hero: big lens behind the illustration + viewfinder corners */
+    .fv-lens{position:absolute;z-index:-1;left:50%;top:50%;width:112%;aspect-ratio:1;margin:-56% 0 0 -56%;pointer-events:none;color:rgba(0,82,255,.13)}
+    .fv-lens svg{width:100%;height:100%}
+    .fv-corner{position:absolute;width:30px;height:30px;border:0 solid rgba(0,82,255,.22)}
+    .fv-corner--tl{left:24px;top:24px;border-left-width:2px;border-top-width:2px}
+    .fv-corner--tr{right:24px;top:24px;border-right-width:2px;border-top-width:2px}
+    .fv-corner--bl{left:24px;bottom:24px;border-left-width:2px;border-bottom-width:2px}
+    .fv-corner--br{right:24px;bottom:24px;border-right-width:2px;border-bottom-width:2px}
+    /* types: a strip of film running across */
+    .fv-film{position:absolute;left:-15%;top:58%;width:2200px;transform:rotate(-7deg);transform-origin:0 50%}
+    .fv-film svg{width:2200px;height:96px;color:rgba(27,28,28,.07)}
+    /* what you get: rule-of-thirds grid + a focus box that locks on the heading */
+    .fv-thirds{position:absolute;inset:0;
+      background:linear-gradient(to right,transparent calc(33.33% - .5px),rgba(0,82,255,.07) calc(33.33% - .5px),rgba(0,82,255,.07) calc(33.33% + .5px),transparent calc(33.33% + .5px),
+        transparent calc(66.66% - .5px),rgba(0,82,255,.07) calc(66.66% - .5px),rgba(0,82,255,.07) calc(66.66% + .5px),transparent calc(66.66% + .5px)),
+        linear-gradient(to bottom,transparent calc(33.33% - .5px),rgba(0,82,255,.07) calc(33.33% - .5px),rgba(0,82,255,.07) calc(33.33% + .5px),transparent calc(33.33% + .5px),
+        transparent calc(66.66% - .5px),rgba(0,82,255,.07) calc(66.66% - .5px),rgba(0,82,255,.07) calc(66.66% + .5px),transparent calc(66.66% + .5px))}
+    .fv-lock-host{position:relative;display:inline-block}
+    .fv-lock{position:absolute;inset:-14px -22px;pointer-events:none;--c:rgba(0,82,255,.4);
+      background:linear-gradient(var(--c),var(--c)) 0 0/18px 2px,linear-gradient(var(--c),var(--c)) 0 0/2px 18px,
+        linear-gradient(var(--c),var(--c)) 100% 0/18px 2px,linear-gradient(var(--c),var(--c)) 100% 0/2px 18px,
+        linear-gradient(var(--c),var(--c)) 0 100%/18px 2px,linear-gradient(var(--c),var(--c)) 0 100%/2px 18px,
+        linear-gradient(var(--c),var(--c)) 100% 100%/18px 2px,linear-gradient(var(--c),var(--c)) 100% 100%/2px 18px;
+      background-repeat:no-repeat}
+    .fv-lock::after{content:"AF";position:absolute;right:0;top:-20px;font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--c)}
+    /* process (dark): camera read-outs on the edges + a faint aperture */
+    .fv-hud-bg{position:absolute;font-size:12px;font-weight:800;letter-spacing:.18em;color:rgba(126,162,255,.38);white-space:nowrap}
+    .fv-hud-bg--tl{left:28px;top:28px}.fv-hud-bg--tr{right:28px;top:28px}
+    .fv-hud-bg--bl{left:28px;bottom:28px}.fv-hud-bg--br{right:28px;bottom:28px}
+    .fv-hud-bg i{display:inline-block;width:8px;height:8px;border-radius:999px;background:#ff4d4d;margin-right:8px;vertical-align:1px;opacity:.8}
+    .fv-aperture{position:absolute;right:-120px;top:12%;width:520px;color:rgba(255,255,255,.05)}
+    .fv-aperture svg{width:100%;height:auto}
+    /* preparation: a few empty polaroids at different depths */
+    .fv-polaroid{position:absolute;width:150px}
+    .fv-polaroid > span{display:block;padding:9px 9px 30px;border-radius:6px;background:rgba(255,255,255,.55);border:1.5px solid rgba(27,28,28,.08)}
+    .fv-polaroid > span::before{content:"";display:block;aspect-ratio:1;border-radius:3px;background:linear-gradient(160deg,rgba(0,82,255,.06),rgba(243,178,143,.12))}
+    .fv-polaroid--a{right:4%;top:6%;transform:rotate(8deg)}
+    .fv-polaroid--b{right:24%;top:2%;width:110px;transform:rotate(-6deg)}
+    .fv-polaroid--c{left:-30px;bottom:4%;width:130px;transform:rotate(-10deg)}
+    /* CTA: drifting bokeh */
+    .fv-bokeh-bg{position:absolute;border-radius:999px;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,.06) 60%,transparent 72%);
+      animation:fvDrift 14s ease-in-out infinite alternate}
+    .fv-bokeh-bg--a{width:140px;height:140px;right:18%;top:12%}
+    .fv-bokeh-bg--b{width:70px;height:70px;right:8%;bottom:18%;animation-duration:11s;animation-delay:-4s}
+    .fv-bokeh-bg--c{width:100px;height:100px;left:38%;bottom:-20px;animation-duration:17s;animation-delay:-8s}
+    .fv-bokeh-bg--d{width:46px;height:46px;left:8%;top:18%;animation-duration:12s;animation-delay:-2s}
+    @keyframes fvDrift{from{transform:translate(0,0)}to{transform:translate(-30px,-22px)}}
+    @media (max-width:767px){
+      .fv-corner{width:20px;height:20px}
+      .fv-corner--tl,.fv-corner--tr{top:12px}.fv-corner--bl,.fv-corner--br{bottom:12px}
+      .fv-corner--tl,.fv-corner--bl{left:12px}.fv-corner--tr,.fv-corner--br{right:12px}
+      .fv-film{top:auto;bottom:6%}.fv-film svg{height:72px}
+      .fv-hud-bg{font-size:10px;letter-spacing:.14em}
+      .fv-hud-bg--tl,.fv-hud-bg--bl{left:16px}.fv-hud-bg--tr,.fv-hud-bg--br{right:16px}
+      .fv-hud-bg--tl,.fv-hud-bg--tr{top:16px}.fv-hud-bg--bl,.fv-hud-bg--br{bottom:16px}
+      .fv-aperture{width:320px;right:-140px}
+      .fv-polaroid--b,.fv-thirds{display:none}
+      .fv-polaroid--a{width:110px;right:-24px;top:1%}
+      .fv-lock{inset:-10px -10px}.fv-lock::after{display:none}
+    }
+    @media (prefers-reduced-motion:reduce){.fv-bokeh-bg{animation:none}}

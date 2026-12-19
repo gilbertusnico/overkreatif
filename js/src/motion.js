@@ -284,12 +284,29 @@ function init() {
   /* ------------------------------------------------------------------ */
   /* Generic parallax                                                    */
   /* ------------------------------------------------------------------ */
-  document.querySelectorAll("[data-parallax]").forEach((el) => {
-    const dist = parseFloat(el.getAttribute("data-parallax")) || 60;
+  // Optional [data-parallax-x="<px>"] drifts sideways and [data-parallax-rot="<deg>"] turns.
+  // Background motifs ([.svc-bg], .fv-lens) move half as far on phones.
+  document.querySelectorAll("[data-parallax], [data-parallax-x], [data-parallax-rot]").forEach((el) => {
+    const k = !isDesktop && el.closest(".svc-bg, .fv-lens") ? 0.5 : 1;
+    const dy = el.hasAttribute("data-parallax") ? (parseFloat(el.getAttribute("data-parallax")) || 60) * k : 0;
+    const dx = (parseFloat(el.getAttribute("data-parallax-x")) || 0) * k;
+    const rot = parseFloat(el.getAttribute("data-parallax-rot")) || 0;
+    const tf = (s) => `translate(${s * dx}px, ${s * dy}px)` + (rot ? ` rotate(${s * rot}deg)` : "");
     const target = el.closest("section") || el.parentElement;
-    scroll(
-      animate(el, { transform: [`translateY(${-dist}px)`, `translateY(${dist}px)`] }, { ease: "linear" }),
-      { target, offset: ["start end", "end start"] }
+    scroll(animate(el, { transform: [tf(-1), tf(1)] }, { ease: "linear" }), { target, offset: ["start end", "end start"] });
+  });
+
+  // Focus brackets that close in and lock onto a heading when it comes into view.
+  document.querySelectorAll("[data-focus-lock]").forEach((el) => {
+    el.style.opacity = "0";
+    const stop = inView(
+      el,
+      () => {
+        stop();
+        animate(el, { opacity: [0, 1, 1], transform: ["scale(1.35)", "scale(0.96)", "scale(1)"] }, { duration: 0.9, ease: EASE, delay: 0.25 })
+          .then(() => (el.style.opacity = ""));
+      },
+      { amount: 0.6 }
     );
   });
 
