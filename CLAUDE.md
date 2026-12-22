@@ -28,6 +28,7 @@
     - `js/src/vanta-net.js` → `js/vanta-net.min.js` (Vanta + three r134 yang dipangkas, `VertexColors: true`)
     - `js/src/lottie.js` → `js/lottie.min.js` (lottie_light)
     - `js/src/xmas.js`: tema Natal, **otomatis aktif 1 Des – 6 Jan** (tanggal lokal pengunjung; tes dengan `?xmas=1` / `?xmas=0`). Isinya: salju ringan (canvas fixed, 30/16 butir, 30fps, mulai setelah load), topi Santa SVG yang jatuh ke logo header lalu goyang (goyang lagi saat hover), embun beku di atas hero (`[data-net-color]`), warna NET hero lebih dingin (`icy()`), dan `xmasOn` dipakai footer-city (salju di atap & tanah, lampu kelap-kelip, topi di bola). Reduced motion: tanpa salju, topi diam. Dipanggil dari `motion.js` & `products-motion.js`.
+    - `js/src/cards-fx.js`: tilt + spotlight kartu (hanya mouse; dipanggil dari `motion.js` di blok `canHover`, jadi otomatis mati di layar sentuh & reduced motion). Tilt: kartu produk homepage, "Proyek lainnya", contoh proyek layanan (**bukan** kartu portofolio bertumpuk), plus mockup hero layanan berlapis (`--tx`/`--ty` di `.svc-shot` di `css/layanan.css`). Spotlight: kartu layanan (`.poin-service`), bento Tentang, section proses gelap (`#system`/`#proses`), kotak CTA. CSS-nya disuntik dari JS. Halaman produk punya tilt/spotlight sendiri di `products-motion.js`.
     - `js/src/footer-city.js`: animasi footer "Kota Digital" (canvas, maks 60fps; bola AI jalan sendiri, **tidak** ikut kursor; klik/tap bikin loncat; tinggi bola mengikuti tanah yang dihaluskan), dipasang lewat `[data-city]` di semua footer
 - **Lottie:** dibuat sendiri dengan `tools/lottie/build.py` → `products/assets/lottie/*.json` dan `img/lottie/services-journey.json`.
 - **Gambar:**
@@ -55,6 +56,7 @@
   - "Proses Kami" di-pin di desktop.
   - FAQ, footer animasi.
 - **Produk:** hero 3D + NET, badge hero, lightbox screenshot, nav indicator, Lottie di section fitur, footer animasi.
+- **Breakpoint tablet:** header mobile (hamburger) dipakai sampai **1024px** (tombol & `.mnav` pakai `min-[1025px]:hidden`, bukan `lg:hidden`, supaya di 1024 tidak kosong). Alur proses versi vertikal dipakai di bawah 1024px; footer 2 kolom di 768–1023px.
 - **Menu mobile:** keempat halaman satu gaya (baris + chevron, animasi stagger, backdrop redup, CTA tombol).
 - **Font:** fallback Nunito yang ukurannya disamakan (Arial/Roboto) di index & StockFolio, untuk mengurangi CLS.
 - **Sitemap & llms.txt:** `lastmod` di `sitemap.xml` diisi tanggal konten halaman benar-benar berubah (stamp `?v=` saja tidak dihitung); tanpa changefreq/priority. `llms.txt` (Inggris) berisi ringkasan agensi, produk, dan FAQ; perbarui kalau ada halaman atau fitur baru.
