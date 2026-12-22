@@ -192,7 +192,7 @@
 
     }
 
-    @media screen and (max-width: 600px) {
+    @media screen and (max-width: 1023px) {
       .show-desktop-ipadpro {
         display: none;
       }
@@ -200,6 +200,9 @@
       .show-tablet-mobile {
         display: block;
       }
+    }
+
+    @media screen and (max-width: 600px) {
 
       .m-24-mobile {
         margin-bottom: 4rem !important;
@@ -431,13 +434,19 @@
     .svc-hero-visual{position:relative;aspect-ratio:16/12;max-width:640px;margin-inline:auto;width:100%}
     .svc-shot{position:absolute;width:82%;height:auto;border-radius:20px;border:1px solid rgba(17,17,17,.06);
       box-shadow:0 30px 60px -30px rgba(2,6,23,.35),0 2px 6px rgba(2,6,23,.05)}
-    .svc-shot--back{right:0;top:0;transform:rotate(3deg);opacity:.95}
-    .svc-shot--front{left:0;bottom:0;transform:rotate(-2deg)}
+    /* --tx / --ty (-1..1) are set by js/src/cards-fx.js while the mouse is over the visual:
+       both shots lean the same way but shift by different amounts, so they read as layers */
+    .svc-hero-visual{--tx:0;--ty:0}
+    .svc-shot--back{right:0;top:0;opacity:.95;
+      transform:perspective(1200px) rotateX(calc(var(--ty) * -4deg)) rotateY(calc(var(--tx) * 6deg)) translate(calc(var(--tx) * -8px),calc(var(--ty) * -6px)) rotate(3deg)}
+    .svc-shot--front{left:0;bottom:0;
+      transform:perspective(1200px) rotateX(calc(var(--ty) * -4deg)) rotateY(calc(var(--tx) * 6deg)) translate(calc(var(--tx) * 14px),calc(var(--ty) * 10px)) rotate(-2deg)}
     .svc-hero-visual{mix-blend-mode:normal}
     @media (hover:hover){
       .svc-shot{transition:transform .6s cubic-bezier(.22,1,.36,1)}
-      .svc-hero-visual:hover .svc-shot--back{transform:rotate(4.5deg) translate(10px,-6px)}
-      .svc-hero-visual:hover .svc-shot--front{transform:rotate(-3deg) translate(-8px,6px)}
+      .svc-hero-visual.is-tilting .svc-shot{transition-duration:.2s}
+      .svc-hero-visual:hover .svc-shot--back{transform:perspective(1200px) rotateX(calc(var(--ty) * -4deg)) rotateY(calc(var(--tx) * 6deg)) translate(calc(10px + var(--tx) * -8px),calc(-6px + var(--ty) * -6px)) rotate(4.5deg)}
+      .svc-hero-visual:hover .svc-shot--front{transform:perspective(1200px) rotateX(calc(var(--ty) * -4deg)) rotateY(calc(var(--tx) * 6deg)) translate(calc(-8px + var(--tx) * 14px),calc(6px + var(--ty) * 10px)) rotate(-3deg)}
     }
     /* What you get: icon + text list in a responsive grid */
     .svc-checks{display:grid;grid-template-columns:1fr;gap:2rem 3rem;margin:0;padding:0;list-style:none}
@@ -793,3 +802,6 @@
     @media (max-width:1439px){#faq .faq-m--l{width:150px;left:-40px}#faq .faq-m--r{width:150px;right:-40px}#faq .faq-m--r:has(.faq-pal){width:56px;right:2%}}
     @media (max-width:1100px){#faq .faq-m{opacity:.6}#faq .faq-m--l{left:-80px}#faq .faq-m--r{right:-80px}}
     @media (max-width:767px){#faq .faq-m--l{width:120px;left:-50px;top:2%}#faq .faq-m--r{width:120px;right:-50px;bottom:2%}#faq .faq-m--r:has(.faq-pal){width:40px;right:-6px}.faq-pal span{width:40px;height:40px}}
+
+    /* CTA button never breaks onto two lines */
+    .div-cta a{white-space:nowrap}

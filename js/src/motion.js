@@ -19,6 +19,7 @@ import { heroNet, initNotes, initLotties } from "./extras.js";
 import { initFooterCity } from "./footer-city.js";
 import { initXmas, icy } from "./xmas.js";
 import { initLightbox } from "./lightbox.js";
+import { initCardFx } from "./cards-fx.js";
 
 /* Motion commits an animation's final values as inline styles one frame after its
    promise resolves, which would re-add anything a .then() callback just cleared and
@@ -411,6 +412,9 @@ function init() {
   /* Micro-interactions (mouse only)                                     */
   /* ------------------------------------------------------------------ */
   if (canHover) {
+    // Image cards tilt, text cards / dark sections / CTA get a cursor spotlight.
+    initCardFx();
+
     // Service cards: icon badge springs and tilts.
     hover(".poin-service", (card) => {
       const icon = card.querySelector(".rounded-full");
